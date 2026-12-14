@@ -264,8 +264,9 @@
     border: 2px solid #1e293b;
     position: relative;
     overflow: hidden;
-    display: flex;
+    display: inline-flex;
     justify-content: flex-end;
+    vertical-align: middle;
   }
 
   .belt-ponteira {
@@ -707,11 +708,22 @@
     text-transform: uppercase;
   }
 
+  .sync-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    margin-bottom: 8px;
+  }
+
   .diploma-footer {
     display: flex;
     justify-content: space-around;
     align-items: flex-end;
-    margin-top: 18px;
+    margin-top: 14px;
     padding-top: 14px;
     border-top: 2px solid rgba(20, 40, 75, 0.15);
     gap: 16px;
@@ -772,13 +784,13 @@
     background: #f1f5f9;
   }
 
-  /* Ranking Modal / Section */
+  /* Ranking Section */
   .ranking-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-top: 14px;
-    max-height: 360px;
+    max-height: 400px;
     overflow-y: auto;
   }
 
@@ -824,7 +836,7 @@
       background: #fff !important;
       padding: 0;
     }
-    .topbar, .result-actions, #screen-start, #screen-quiz, #screen-ranking {
+    .topbar, .result-actions, .sync-badge, #screen-start, #screen-quiz, #screen-ranking {
       display: none !important;
     }
     .card {
@@ -850,12 +862,12 @@
       <div class="brand-badge">🥋</div>
       <div>
         <div class="brand-title font-display">Desafio Judô Maya</div>
-        <div class="brand-sub">Coleção Kodokan • Volumes 1 ao 5</div>
+        <div class="brand-sub">Coleção Kodokan • Placar Online da Academia</div>
       </div>
     </div>
     <div class="topbar-actions">
       <button class="icon-btn" id="btn-sound" onclick="toggleSound()">🔊 Som</button>
-      <button class="icon-btn" onclick="showRanking()">🏆 Placar do Dojô</button>
+      <button class="icon-btn" onclick="showRanking()">🏆 Placar Online</button>
     </div>
   </header>
 
@@ -868,10 +880,8 @@
           Olá, pequeno judoca! Digite seu nome, escolha sua faixa e o volume da aventura!
         </div>
         <svg viewBox="0 0 240 220" width="210" height="195" aria-label="Mestre Jigoro Kano e Léo">
-          <!-- Dojo Background -->
           <rect x="15" y="15" width="210" height="190" rx="18" fill="#fffbeb" stroke="#cbd5e1" stroke-width="2"/>
           <rect x="15" y="165" width="210" height="40" rx="8" fill="#d9eab3"/>
-          <!-- Scroll -->
           <rect x="165" y="30" width="38" height="65" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
           <text x="184" y="58" text-anchor="middle" font-size="16" font-weight="bold" fill="#14284b">柔</text>
           <text x="184" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#14284b">道</text>
@@ -882,9 +892,7 @@
             <path d="M26 65 L42 88 L58 65" fill="#fff"/>
             <circle cx="42" cy="95" r="5" fill="#fff"/>
             <circle cx="42" cy="40" r="24" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
-            <!-- Hair -->
             <path d="M18 38 C16 20, 32 14, 42 15 C52 14, 68 20, 66 38 C62 28, 52 24, 42 24 C32 24, 22 28, 18 38 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
-            <!-- Eyes & Mustache -->
             <path d="M31 38 Q35 34 39 38" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
             <path d="M45 38 Q49 34 53 38" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
             <path d="M30 48 Q42 43 54 48 Q48 53 42 50 Q36 53 30 48 Z" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
@@ -895,10 +903,8 @@
             <ellipse cx="36" cy="94" rx="22" ry="6" fill="rgba(0,0,0,0.1)"/>
             <rect x="20" y="54" width="32" height="36" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
             <path d="M26 54 L36 68 L46 54" fill="none" stroke="#1e293b" stroke-width="2"/>
-            <!-- Dynamic Belt -->
             <rect id="mascot-belt" x="19" y="72" width="34" height="7" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
             <rect id="mascot-ponteira" x="44" y="72" width="9" height="7" rx="1" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
-            <!-- Head -->
             <circle cx="36" cy="34" r="20" fill="#eab38f" stroke="#1e293b" stroke-width="2"/>
             <path d="M16 32 C14 14, 58 14, 56 32 C52 22, 42 20, 36 22 C28 20, 20 24, 16 32 Z" fill="#4a2c18"/>
             <circle cx="30" cy="35" r="2.5" fill="#1e293b"/>
@@ -967,6 +973,10 @@
 
   <!-- SCREEN 3: RESULTS / DIPLOMA -->
   <section id="screen-result" class="card hidden">
+    <div style="text-align:center;">
+      <div class="sync-badge" id="sync-status">☁️ Salvando sua pontuação no placar da Judô Maya...</div>
+    </div>
+
     <div class="diploma">
       <div class="diploma-academy">Judô Maya • Coleção Kodokan</div>
       <h1 class="diploma-title font-display">Diploma de Honra do Tatame</h1>
@@ -1017,7 +1027,7 @@
 
     <div class="result-actions">
       <button class="btn-secondary" onclick="window.print()">🖨️ Imprimir Diploma</button>
-      <button class="btn-secondary" onclick="showRanking()">🏆 Ver Placar do Dojô</button>
+      <button class="btn-secondary" onclick="showRanking()">🏆 Ver Placar Online</button>
       <button class="btn-start" style="flex:1.4;" onclick="resetToStart()">🔄 Jogar Outro Volume</button>
     </div>
   </section>
@@ -1026,11 +1036,11 @@
   <section id="screen-ranking" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
-        <h2 class="font-display" style="color:var(--navy); font-size:1.5rem;">🏆 Placar do Dojô • Judô Maya</h2>
-        <p style="font-size:0.85rem; color:var(--muted); font-weight:700;">Melhores pontuações registradas neste dispositivo</p>
+        <h2 class="font-display" style="color:var(--navy); font-size:1.5rem;">🏆 Placar Oficial • Judô Maya</h2>
+        <p style="font-size:0.85rem; color:var(--muted); font-weight:700;" id="ranking-subtitle">Carregando ranking global da academia...</p>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="icon-btn" style="background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="clearRanking()">🗑️ Limpar</button>
+        <button class="icon-btn" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;" onclick="showRanking()">🔄 Atualizar</button>
         <button class="icon-btn" style="background:var(--navy); color:#fff;" onclick="backFromRanking()">⬅️ Voltar</button>
       </div>
     </div>
@@ -1040,6 +1050,9 @@
 </div>
 
 <script>
+  // === URL DA PLANILHA GOOGLE (APPS SCRIPT) ===
+  const GOOGLE_SHEETS_API = "https://script.google.com/macros/s/AKfycbxhTbR_Q6wqOU2PicHbmjHg_JoaiQftyQH7OT4E9CvjtfKokKfcKFCZdFixMvDN5w-b/exec";
+
   // === 1. GRADUAÇÕES INFANTIS COM PONTEIRAS (CBJ) ===
   const BELTS = [
     { id: 'branca', name: 'Branca', base: '#ffffff', tip: '#ffffff' },
@@ -1498,7 +1511,7 @@
     }
   }
 
-  function finishQuiz() {
+  async function finishQuiz() {
     const playerName = document.getElementById('player-name').value.trim();
     const total = currentQuestions.length;
     const pct = Math.round((hits / total) * 100);
@@ -1519,78 +1532,110 @@
     document.getElementById('res-message').textContent =
       `Concluiu com sucesso o "${selectedVolume.title}" da Judô Maya, demonstrando equilíbrio, suavidade e respeito aos ensinamentos do Mestre Jigoro Kano!`;
 
-    saveScore({
-      name: playerName,
-      belt: selectedBelt,
-      volume: selectedVolume.title,
-      score,
-      hits: `${hits}/${total}`,
-      date: new Date().toLocaleDateString('pt-BR')
-    });
-
     switchScreen('screen-result');
     sfxWin();
     launchConfetti();
+
+    const payload = {
+      date: new Date().toLocaleDateString('pt-BR'),
+      name: playerName,
+      beltId: selectedBelt.id,
+      beltName: selectedBelt.name,
+      volume: selectedVolume.title,
+      hits: `${hits}/${total}`,
+      score: score
+    };
+
+    saveLocalScore(payload);
+    await sendScoreToGoogleSheets(payload);
   }
 
   function resetToStart() {
     switchScreen('screen-start');
   }
 
-  // === RANKING (LOCALSTORAGE) ===
-  function getScores() {
+  // === GOOGLE SHEETS + LOCAL FALLBACK ===
+  function saveLocalScore(entry) {
     try {
-      return JSON.parse(localStorage.getItem('judo_maya_scores') || '[]');
-    } catch {
-      return [];
+      const list = JSON.parse(localStorage.getItem('judo_maya_scores') || '[]');
+      list.push(entry);
+      list.sort((a, b) => b.score - a.score);
+      localStorage.setItem('judo_maya_scores', JSON.stringify(list.slice(0, 30)));
+    } catch (e) {}
+  }
+
+  async function sendScoreToGoogleSheets(payload) {
+    const syncBadge = document.getElementById('sync-status');
+    syncBadge.textContent = '☁️ Enviando pontos para o Placar Online da Judô Maya...';
+    syncBadge.style.background = '#e0f2fe';
+    syncBadge.style.color = '#0369a1';
+
+    try {
+      await fetch(GOOGLE_SHEETS_API, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      syncBadge.textContent = '✅ Pontuação salva no Placar Online da Judô Maya!';
+      syncBadge.style.background = '#dcfce7';
+      syncBadge.style.color = '#166534';
+    } catch (err) {
+      syncBadge.textContent = '⚠️ Salvo neste aparelho (sem conexão com a planilha agora).';
+      syncBadge.style.background = '#fef3c7';
+      syncBadge.style.color = '#92400e';
     }
   }
 
-  function saveScore(entry) {
-    const list = getScores();
-    list.push(entry);
-    list.sort((a, b) => b.score - a.score);
-    localStorage.setItem('judo_maya_scores', JSON.stringify(list.slice(0, 30)));
-  }
-
-  function showRanking() {
+  async function showRanking() {
     const active = ['screen-start', 'screen-quiz', 'screen-result'].find(id => !document.getElementById(id).classList.contains('hidden'));
     if (active) previousScreen = active;
 
-    const list = getScores();
+    switchScreen('screen-ranking');
     const container = document.getElementById('ranking-list');
+    const subtitle = document.getElementById('ranking-subtitle');
+    subtitle.textContent = '⏳ Buscando pontuações na planilha da Judô Maya...';
+    container.innerHTML = `<p style="text-align:center; padding:24px; color:var(--muted); font-weight:800;">Carregando placar online...</p>`;
+
+    let list = [];
+    try {
+      const res = await fetch(GOOGLE_SHEETS_API);
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        list = data;
+        subtitle.textContent = `☁️ Placar Online atualizado (${list.length} partidas registradas)`;
+      }
+    } catch (err) {
+      list = JSON.parse(localStorage.getItem('judo_maya_scores') || '[]');
+      subtitle.textContent = '📱 Exibindo pontuações salvas neste aparelho';
+    }
+
     if (list.length === 0) {
       container.innerHTML = `<p style="text-align:center; padding:24px; color:var(--muted); font-weight:800;">Nenhum judoca jogou ainda. Seja o primeiro a conquistar seu diploma!</p>`;
-    } else {
-      container.innerHTML = list.map((item, idx) => {
-        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}º`;
-        return `
-          <div class="rank-row">
-            <div class="rank-left">
-              <span class="rank-pos">${medal}</span>
-              ${renderBeltGraphic(item.belt, 54, 13)}
-              <div>
-                <div style="font-weight:900; color:var(--navy);">${item.name} <span style="font-size:0.75rem; color:var(--muted);">(${item.belt.name})</span></div>
-                <div style="font-size:0.74rem; font-weight:700; color:var(--muted);">${item.volume} • Acertos: ${item.hits}</div>
-              </div>
-            </div>
-            <div style="font-family:'Fredoka',sans-serif; font-size:1.1rem; color:var(--blue-belt);">${item.score} pts</div>
-          </div>
-        `;
-      }).join('');
+      return;
     }
-    switchScreen('screen-ranking');
+
+    container.innerHTML = list.map((item, idx) => {
+      const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}º`;
+      const beltObj = BELTS.find(b => b.id === item.beltId) || BELTS.find(b => b.name === item.beltName) || BELTS[0];
+      return `
+        <div class="rank-row">
+          <div class="rank-left">
+            <span class="rank-pos">${medal}</span>
+            ${renderBeltGraphic(beltObj, 54, 13)}
+            <div>
+              <div style="font-weight:900; color:var(--navy);">${item.name} <span style="font-size:0.75rem; color:var(--muted);">(${beltObj.name})</span></div>
+              <div style="font-size:0.74rem; font-weight:700; color:var(--muted);">${item.volume} • Acertos: ${item.hits} • ${item.date || ''}</div>
+            </div>
+          </div>
+          <div style="font-family:'Fredoka',sans-serif; font-size:1.1rem; color:var(--blue-belt);">${item.score} pts</div>
+        </div>
+      `;
+    }).join('');
   }
 
   function backFromRanking() {
     switchScreen(previousScreen);
-  }
-
-  function clearRanking() {
-    if (confirm('Deseja apagar o placar salvo neste aparelho?')) {
-      localStorage.removeItem('judo_maya_scores');
-      showRanking();
-    }
   }
 
   // === CONFETTI ===
