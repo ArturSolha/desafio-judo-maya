@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Desafio Judô Maya • Coleção Kodokan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+
+  :root {
+    --bg-tatami: #f4f1ea;
+    --tatami-line: #e2dccf;
+    --navy: #14284b;
+    --navy-light: #234175;
+    --gold: #f5b727;
+    --gold-dark: #d4940d;
+    --red: #e63946;
+    --green: #2a9d8f;
+    --green-dark: #1f7a6f;
+    --blue-belt: #1d63b8;
+    --grey-belt: #7c858e;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-tatami);
+    background-image:
+      linear-gradient(90deg, rgba(20, 40, 75, 0.04) 1px, transparent 1px),
+      linear-gradient(rgba(20, 40, 75, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(20, 40, 75, 0.18);
+    margin-bottom: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold), #ff8c42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 0 var(--gold-dark);
+  }
+
+  .brand-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    font-weight: 700;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+  }
+
+  /* Main Card */
+  .card {
+    background: var(--card-bg);
+    border-radius: 28px;
+    padding: 26px;
+    box-shadow: 0 12px 32px rgba(20, 40, 75, 0.12);
+    border: 3px solid #e5e7eb;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Start Screen */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  @media (max-width: 760px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sensei-stage {
+    background: linear-gradient(180deg, #e0f2fe 0%, #fef3c7 100%);
+    border-radius: 24px;
+    padding: 18px;
+    text-align: center;
+    border: 3px solid #bae6fd;
+    position: relative;
+  }
+
+  .speech-bubble {
+    background: #fff;
+    border: 2.5px solid var(--navy);
+    border-radius: 18px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 10px;
+    position: relative;
+    box-shadow: 0 4px 0 rgba(20, 40, 75, 0.12);
+  }
+
+  .speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: var(--navy) transparent transparent;
+  }
+
+  .form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .label-title {
+    font-weight: 900;
+    font-size: 0.92rem;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .name-input {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 1.05rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    border-radius: 16px;
+    border: 3px solid #cbd5e1;
+    outline: none;
+    transition: border-color 0.2s;
+    color: var(--navy);
+  }
+
+  .name-input:focus {
+    border-color: var(--blue-belt);
+    background: #f8fafc;
+  }
+
+  /* Belt Selector with Ponteiras */
+  .belt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+  }
+
+  .belt-option {
+    border: 2.5px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 8px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .belt-option:hover {
+    transform: translateY(-2px);
+    border-color: #94a3b8;
+  }
+
+  .belt-option.selected {
+    border-color: var(--navy);
+    background: #eff6ff;
+    box-shadow: 0 4px 0 var(--navy);
+  }
+
+  .belt-graphic {
+    width: 86px;
+    height: 16px;
+    border-radius: 4px;
+    border: 2px solid #1e293b;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .belt-ponteira {
+    width: 24px;
+    height: 100%;
+    border-left: 1.5px solid rgba(0, 0, 0, 0.25);
+  }
+
+  .belt-label {
+    font-size: 0.74rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  /* Volume Selector */
+  .volume-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  @media (max-width: 500px) {
+    .volume-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vol-btn {
+    border: 2.5px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 9px 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .vol-btn:hover {
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+  }
+
+  .vol-btn.selected {
+    border-color: var(--gold-dark);
+    background: #fffbeb;
+    box-shadow: 0 4px 0 var(--gold-dark);
+  }
+
+  .vol-btn.master-mode {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #14284b, #234175);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .vol-btn.master-mode .vol-title {
+    color: var(--gold);
+  }
+
+  .vol-btn.master-mode .vol-desc {
+    color: #e2e8f0;
+  }
+
+  .vol-btn.master-mode.selected {
+    box-shadow: 0 4px 0 var(--gold);
+    border-color: var(--gold);
+  }
+
+  .vol-badge {
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .vol-title {
+    font-weight: 900;
+    font-size: 0.85rem;
+    color: var(--navy);
+  }
+
+  .vol-desc {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Primary CTA Button */
+  .btn-start {
+    background: linear-gradient(180deg, #ffbe0b, #fb8500);
+    color: #14284b;
+    border: 3px solid #14284b;
+    border-radius: 18px;
+    padding: 15px 24px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #14284b;
+    transition: all 0.12s ease;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-start:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+  }
+
+  .btn-start:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #14284b;
+  }
+
+  /* Quiz HUD */
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 18px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .player-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    color: var(--navy);
+    font-size: 0.92rem;
+  }
+
+  .hud-stats {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .stat-chip {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 0.85rem;
+    color: var(--navy);
+  }
+
+  .stat-chip.combo {
+    background: #fef3c7;
+    border-color: var(--gold-dark);
+    color: #92400e;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 2px solid #cbd5e1;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--blue-belt));
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  /* Question Scene */
+  .scene-box {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    align-items: center;
+    background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+    border: 2.5px solid #bae6fd;
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 640px) {
+    .scene-box {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+  }
+
+  .scene-art {
+    width: 100%;
+    max-width: 210px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 8px;
+    border: 2px solid #cbd5e1;
+  }
+
+  .vol-tag {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .question-text {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+  }
+
+  /* Options */
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    background: #fff;
+    border: 3px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 0 #cbd5e1;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--blue-belt);
+    background: #eff6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--blue-belt);
+  }
+
+  .opt-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    background: #d1fae5;
+    border-color: var(--green);
+    box-shadow: 0 4px 0 var(--green-dark);
+    color: #065f46;
+  }
+
+  .opt-btn.correct .opt-letter {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: #fee2e2;
+    border-color: var(--red);
+    box-shadow: 0 4px 0 #b91c1c;
+    color: #991b1b;
+  }
+
+  .opt-btn.wrong .opt-letter {
+    background: var(--red);
+    color: #fff;
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 18px;
+    border: 2.5px solid var(--navy);
+    background: #fef9c3;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: popIn 0.25s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.96); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .feedback-header {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .feedback-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.4;
+  }
+
+  .btn-next {
+    align-self: flex-end;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #091326;
+  }
+
+  .btn-next:hover {
+    background: var(--navy-light);
+  }
+
+  /* Diploma / Results Screen */
+  .diploma {
+    background: linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);
+    border: 6px double var(--navy);
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    position: relative;
+    box-shadow: inset 0 0 0 4px #fde68a;
+  }
+
+  .diploma-academy {
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .diploma-title {
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .diploma-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .diploma-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.1rem;
+    color: var(--blue-belt);
+    border-bottom: 3px dashed var(--navy);
+    display: inline-block;
+    padding: 0 24px 4px;
+    margin-bottom: 12px;
+  }
+
+  .diploma-belt-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  .diploma-body {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #334155;
+    max-width: 620px;
+    margin: 0 auto 18px;
+    line-height: 1.45;
+  }
+
+  .score-summary {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .score-card {
+    background: #fff;
+    border: 2.5px solid var(--navy);
+    border-radius: 16px;
+    padding: 10px 18px;
+    min-width: 120px;
+  }
+
+  .score-num {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    color: var(--navy);
+  }
+
+  .score-lbl {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .diploma-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 2px solid rgba(20, 40, 75, 0.15);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .sig-box {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .sig-line {
+    width: 170px;
+    border-top: 2px solid var(--navy);
+    margin: 0 auto 4px;
+  }
+
+  .seal {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--gold), #e09f1f);
+    border: 3px dashed var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.65rem;
+    color: var(--navy);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    flex: 1;
+    min-width: 160px;
+    padding: 13px 18px;
+    border-radius: 16px;
+    border: 3px solid var(--navy);
+    background: #fff;
+    color: var(--navy);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--navy);
+  }
+
+  .btn-secondary:hover {
+    background: #f1f5f9;
+  }
+
+  /* Ranking Modal / Section */
+  .ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+
+  .rank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .rank-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rank-pos {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    width: 28px;
+    text-align: center;
+    color: var(--navy);
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Print Styles for Diploma */
+  @media print {
+    body {
+      background: #fff !important;
+      padding: 0;
+    }
+    .topbar, .result-actions, #screen-start, #screen-quiz, #screen-ranking {
+      display: none !important;
+    }
+    .card {
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .diploma {
+      border: 8px double #14284b !important;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="app-shell">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🥋</div>
+      <div>
+        <div class="brand-title font-display">Desafio Judô Maya</div>
+        <div class="brand-sub">Coleção Kodokan • Volumes 1 ao 5</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-sound" onclick="toggleSound()">🔊 Som</button>
+      <button class="icon-btn" onclick="showRanking()">🏆 Placar do Dojô</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: START -->
+  <main id="screen-start" class="card">
+    <div class="hero-grid">
+      <!-- Sensei & Leo Mascot -->
+      <div class="sensei-stage">
+        <div class="speech-bubble" id="mascot-speech">
+          Olá, pequeno judoca! Digite seu nome, escolha sua faixa e o volume da aventura!
+        </div>
+        <svg viewBox="0 0 240 220" width="210" height="195" aria-label="Mestre Jigoro Kano e Léo">
+          <!-- Dojo Background -->
+          <rect x="15" y="15" width="210" height="190" rx="18" fill="#fffbeb" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="15" y="165" width="210" height="40" rx="8" fill="#d9eab3"/>
+          <!-- Scroll -->
+          <rect x="165" y="30" width="38" height="65" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+          <text x="184" y="58" text-anchor="middle" font-size="16" font-weight="bold" fill="#14284b">柔</text>
+          <text x="184" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#14284b">道</text>
+          <!-- Mestre Kano -->
+          <g transform="translate(38, 52)">
+            <ellipse cx="42" cy="122" rx="28" ry="8" fill="rgba(0,0,0,0.1)"/>
+            <path d="M18 65 L66 65 L74 120 L10 120 Z" fill="#1e293b"/>
+            <path d="M26 65 L42 88 L58 65" fill="#fff"/>
+            <circle cx="42" cy="95" r="5" fill="#fff"/>
+            <circle cx="42" cy="40" r="24" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+            <!-- Hair -->
+            <path d="M18 38 C16 20, 32 14, 42 15 C52 14, 68 20, 66 38 C62 28, 52 24, 42 24 C32 24, 22 28, 18 38 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Eyes & Mustache -->
+            <path d="M31 38 Q35 34 39 38" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M45 38 Q49 34 53 38" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M30 48 Q42 43 54 48 Q48 53 42 50 Q36 53 30 48 Z" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+            <path d="M37 54 Q42 58 47 54" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Léo -->
+          <g transform="translate(120, 82)">
+            <ellipse cx="36" cy="94" rx="22" ry="6" fill="rgba(0,0,0,0.1)"/>
+            <rect x="20" y="54" width="32" height="36" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <path d="M26 54 L36 68 L46 54" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <!-- Dynamic Belt -->
+            <rect id="mascot-belt" x="19" y="72" width="34" height="7" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <rect id="mascot-ponteira" x="44" y="72" width="9" height="7" rx="1" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <!-- Head -->
+            <circle cx="36" cy="34" r="20" fill="#eab38f" stroke="#1e293b" stroke-width="2"/>
+            <path d="M16 32 C14 14, 58 14, 56 32 C52 22, 42 20, 36 22 C28 20, 20 24, 16 32 Z" fill="#4a2c18"/>
+            <circle cx="30" cy="35" r="2.5" fill="#1e293b"/>
+            <circle cx="42" cy="35" r="2.5" fill="#1e293b"/>
+            <path d="M32 42 Q36 46 40 42" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Setup Form -->
+      <div class="form-section">
+        <div>
+          <label class="label-title" for="player-name">1. Nome do Pequeno Judoca</label>
+          <input type="text" id="player-name" class="name-input" placeholder="Ex: Léo, Sofia, Maya..." maxlength="26" />
+        </div>
+
+        <div>
+          <div class="label-title">2. Sua Faixa e Ponteira (CBJ)</div>
+          <div class="belt-grid" id="belt-selector"></div>
+        </div>
+
+        <div>
+          <div class="label-title">3. Escolha o Volume da Coleção</div>
+          <div class="volume-grid" id="volume-selector"></div>
+        </div>
+
+        <button class="btn-start" onclick="startQuiz()">🥋 Hajime! Começar Desafio</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: QUIZ -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="hud">
+      <div class="player-pill">
+        <span id="hud-belt-badge"></span>
+        <span id="hud-name">Judoca</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-chip" id="hud-progress-text">1 / 6</div>
+        <div class="stat-chip combo" id="hud-combo">🔥 0x</div>
+        <div class="stat-chip" id="hud-score">⭐ 0 pts</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="scene-box">
+      <div class="scene-art" id="question-art"></div>
+      <div>
+        <span class="vol-tag" id="question-vol-tag">Volume 1</span>
+        <h2 class="question-text" id="question-text">Pergunta aqui</h2>
+      </div>
+    </div>
+
+    <div class="options-list" id="options-list"></div>
+
+    <div class="feedback-box hidden" id="feedback-box">
+      <div class="feedback-header" id="feedback-header">Muito bem!</div>
+      <div class="feedback-text" id="feedback-text">Explicação do Sensei.</div>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Próximo Desafio ➔</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS / DIPLOMA -->
+  <section id="screen-result" class="card hidden">
+    <div class="diploma">
+      <div class="diploma-academy">Judô Maya • Coleção Kodokan</div>
+      <h1 class="diploma-title font-display">Diploma de Honra do Tatame</h1>
+      <div class="diploma-sub">Conferido com orgulho ao pequeno judoca:</div>
+
+      <div class="diploma-name" id="res-name">Nome do Aluno</div>
+
+      <div class="diploma-belt-row">
+        <span id="res-belt-graphic"></span>
+        <span id="res-belt-label">Faixa Branca</span>
+      </div>
+
+      <p class="diploma-body" id="res-message">
+        Por demonstrar inteligência, suavidade, equilíbrio e respeito nos ensinamentos do Mestre Jigoro Kano!
+      </p>
+
+      <div class="score-summary">
+        <div class="score-card">
+          <div class="score-num" id="res-points">0</div>
+          <div class="score-lbl">Pontos Totais</div>
+        </div>
+        <div class="score-card">
+          <div class="score-num" id="res-hits">0/6</div>
+          <div class="score-lbl">Acertos</div>
+        </div>
+        <div class="score-card">
+          <div class="score-num" id="res-rank-title">Guardião</div>
+          <div class="score-lbl">Título Conquistado</div>
+        </div>
+      </div>
+
+      <div class="diploma-footer">
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          Sensei Judô Maya
+        </div>
+        <div class="seal">
+          <span>KODOKAN</span>
+          <span style="font-size:1rem;">🥋</span>
+          <span id="res-vol-seal">VOL. 1</span>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          Mestre Jigoro Kano
+        </div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-secondary" onclick="window.print()">🖨️ Imprimir Diploma</button>
+      <button class="btn-secondary" onclick="showRanking()">🏆 Ver Placar do Dojô</button>
+      <button class="btn-start" style="flex:1.4;" onclick="resetToStart()">🔄 Jogar Outro Volume</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: RANKING -->
+  <section id="screen-ranking" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 class="font-display" style="color:var(--navy); font-size:1.5rem;">🏆 Placar do Dojô • Judô Maya</h2>
+        <p style="font-size:0.85rem; color:var(--muted); font-weight:700;">Melhores pontuações registradas neste dispositivo</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" style="background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="clearRanking()">🗑️ Limpar</button>
+        <button class="icon-btn" style="background:var(--navy); color:#fff;" onclick="backFromRanking()">⬅️ Voltar</button>
+      </div>
+    </div>
+
+    <div class="ranking-list" id="ranking-list"></div>
+  </section>
+</div>
+
+<script>
+  // === 1. GRADUAÇÕES INFANTIS COM PONTEIRAS (CBJ) ===
+  const BELTS = [
+    { id: 'branca', name: 'Branca', base: '#ffffff', tip: '#ffffff' },
+    { id: 'branca-cinza', name: 'Branca Ponteira Cinza', base: '#ffffff', tip: '#7c858e' },
+    { id: 'cinza', name: 'Cinza', base: '#7c858e', tip: '#7c858e' },
+    { id: 'cinza-azul', name: 'Cinza Ponteira Azul', base: '#7c858e', tip: '#1d63b8' },
+    { id: 'azul', name: 'Azul', base: '#1d63b8', tip: '#1d63b8' }
+  ];
+
+  // === 2. VOLUMES DA COLEÇÃO ===
+  const VOLUMES = [
+    { id: 'v1', title: 'Vol. 1: A Verdadeira Força', desc: 'História de 1882, Salgueiro e Etiqueta', icon: '📘' },
+    { id: 'v2', title: 'Vol. 2: Judô sem Força Bruta', desc: 'Posturas, Ukemi, Alavanca e Golpes', icon: '📗' },
+    { id: 'v3', title: 'Vol. 3: O Segredo da Leveza', desc: 'Randori, Corpo Solto e Mente Alerta', icon: '📙' },
+    { id: 'v4', title: 'Vol. 4: A Coreografia do Kata', desc: 'Tori e Uke, Katas e Samurais', icon: '📕' },
+    { id: 'v5', title: 'Vol. 5: Judô Para a Vida Toda', desc: 'Ginástica, Kappo e Volta ao Mundo', icon: '📓' },
+    { id: 'master', title: '🏆 Desafio Mestre Judô Maya', desc: 'Mistura 10 perguntas de todos os volumes!', icon: '🌟', master: true }
+  ];
+
+  // === 3. ILUSTRAÇÕES SVG TEMÁTICAS ===
+  const ARTS = {
+    eishoji: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#e0f2fe"/><rect y="95" width="180" height="35" fill="#bbf7d0"/><path d="M35 55 L90 25 L145 55 Z" fill="#92400e"/><rect x="48" y="55" width="84" height="40" fill="#fef3c7" stroke="#92400e" stroke-width="2"/><rect x="78" y="68" width="24" height="27" fill="#78350f"/><text x="90" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#14284b">1882 • TEMPLO EISHOJI</text></svg>`,
+    force7v10: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#fef9c3"/><rect y="98" width="180" height="32" fill="#d9eab3"/><circle cx="52" cy="58" r="14" fill="#eab38f" stroke="#14284b" stroke-width="2"/><rect x="40" y="72" width="24" height="26" rx="4" fill="#fff" stroke="#14284b" stroke-width="2"/><text x="52" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#1d63b8">FORÇA 7</text><path d="M72 72 Q90 62 106 72" stroke="#2a9d8f" stroke-width="3" fill="none"/><circle cx="130" cy="46" r="18" fill="#eab38f" stroke="#14284b" stroke-width="2"/><rect x="112" y="64" width="36" height="34" rx="6" fill="#e2e8f0" stroke="#14284b" stroke-width="2"/><text x="130" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#e63946">FORÇA 10 ➔ 3</text></svg>`,
+    seiza: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#f0fdf4"/><rect y="95" width="180" height="35" fill="#d9eab3"/><circle cx="65" cy="58" r="13" fill="#eab38f" stroke="#14284b" stroke-width="2"/><path d="M52 72 L78 72 L82 95 L48 95 Z" fill="#fff" stroke="#14284b" stroke-width="2"/><circle cx="115" cy="58" r="13" fill="#fde68a" stroke="#14284b" stroke-width="2"/><path d="M102 72 L128 72 L132 95 L98 95 Z" fill="#fff" stroke="#14284b" stroke-width="2"/><text x="90" y="25" text-anchor="middle" font-size="12" font-weight="900" fill="#14284b">SEIZA • REI (RESPEITO)</text></svg>`,
+    goldenRule: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#fee2e2"/><circle cx="90" cy="65" r="42" fill="#fff" stroke="#e63946" stroke-width="6"/><line x1="60" y1="35" x2="120" y2="95" stroke="#e63946" stroke-width="6"/><text x="90" y="62" text-anchor="middle" font-size="11" font-weight="900" fill="#14284b">PROIBIDO BRIGAR</text><text x="90" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="#14284b">FORA DO TATAME</text></svg>`,
+    ukemi: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#e0f2fe"/><rect y="95" width="180" height="35" fill="#93c5fd"/><ellipse cx="90" cy="85" rx="34" ry="14" fill="#fff" stroke="#14284b" stroke-width="2"/><circle cx="62" cy="74" r="12" fill="#eab38f" stroke="#14284b" stroke-width="2"/><text x="128" y="65" font-size="14" font-weight="900" fill="#f59e0b">PÁ! 💥</text><text x="90" y="24" text-anchor="middle" font-size="12" font-weight="900" fill="#14284b">UKEMI • QUEIXO NO PEITO</text></svg>`,
+    doorLever: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#fef3c7"/><rect x="55" y="25" width="60" height="85" fill="#b45309" stroke="#14284b" stroke-width="2.5"/><circle cx="60" cy="42" r="3" fill="#e2e8f0"/><circle cx="60" cy="92" r="3" fill="#e2e8f0"/><circle cx="105" cy="68" r="4" fill="#fbbf24" stroke="#14284b" stroke-width="1.5"/><path d="M122 68 L145 68" stroke="#2a9d8f" stroke-width="4"/><text x="90" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#14284b">PRINCÍPIO DA ALAVANCA</text></svg>`,
+    randori: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#ecfdf5"/><rect y="96" width="180" height="34" fill="#d9eab3"/><circle cx="68" cy="52" r="13" fill="#eab38f" stroke="#14284b" stroke-width="2"/><rect x="55" y="65" width="26" height="30" rx="5" fill="#fff" stroke="#14284b" stroke-width="2"/><circle cx="112" cy="52" r="13" fill="#fde68a" stroke="#14284b" stroke-width="2"/><rect x="99" y="65" width="26" height="30" rx="5" fill="#fff" stroke="#14284b" stroke-width="2"/><path d="M45 75 Q38 65 45 55" stroke="#2a9d8f" stroke-width="2.5" fill="none"/><path d="M135 75 Q142 65 135 55" stroke="#2a9d8f" stroke-width="2.5" fill="none"/><text x="90" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#14284b">SHIZENTAI • CORPO SOLTO</text></svg>`,
+    kata: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#eef2ff"/><rect y="96" width="180" height="34" fill="#d9eab3"/><text x="55" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#1d63b8">TORI (APLICA)</text><text x="125" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#e63946">UKE (RECEBE)</text><circle cx="60" cy="58" r="12" fill="#eab38f" stroke="#14284b" stroke-width="2"/><rect x="48" y="70" width="24" height="26" rx="4" fill="#fff" stroke="#14284b" stroke-width="2"/><circle cx="120" cy="58" r="12" fill="#fde68a" stroke="#14284b" stroke-width="2"/><rect x="108" y="70" width="24" height="26" rx="4" fill="#fff" stroke="#14284b" stroke-width="2"/><path d="M74 78 L106 78" stroke="#14284b" stroke-width="3"/></svg>`,
+    samurai: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#fae8ff"/><path d="M62 45 L90 22 L118 45 Z" fill="#1d63b8" stroke="#14284b" stroke-width="2"/><path d="M75 32 L65 18 M105 32 L115 18" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="56" r="14" fill="#eab38f" stroke="#14284b" stroke-width="2"/><rect x="68" y="70" width="44" height="38" rx="6" fill="#3b82f6" stroke="#14284b" stroke-width="2"/><text x="90" y="122" text-anchor="middle" font-size="11" font-weight="900" fill="#14284b">KOSHIKI NO KATA</text></svg>`,
+    kodokanWorld: `<svg viewBox="0 0 180 130"><rect width="180" height="130" rx="12" fill="#e0f2fe"/><circle cx="90" cy="68" r="36" fill="#38bdf8" stroke="#14284b" stroke-width="2.5"/><path d="M72 52 Q85 45 96 58 Q105 68 92 82 Q76 80 72 52 Z" fill="#4ade80"/><circle cx="62" cy="24" r="8" fill="none" stroke="#1d63b8" stroke-width="2.5"/><circle cx="80" cy="24" r="8" stroke="#1e293b" fill="none" stroke-width="2.5"/><circle cx="98" cy="24" r="8" stroke="#e63946" fill="none" stroke-width="2.5"/><circle cx="71" cy="31" r="8" stroke="#eab308" fill="none" stroke-width="2.5"/><circle cx="89" cy="31" r="8" stroke="#16a34a" fill="none" stroke-width="2.5"/><text x="90" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#14284b">1909 • JUDÔ NO MUNDO</text></svg>`
+  };
+
+  // === 4. BANCO DE PERGUNTAS DOS 5 VOLUMES ===
+  const QUESTIONS = [
+    // VOLUME 1 (6 perguntas)
+    {
+      vol: 'v1', volName: 'Volume 1 • A Verdadeira Força', art: ARTS.eishoji,
+      q: 'Em 1882, no templo budista de Eishoji, o que Jigoro Kano retirou das lutas antigas para criar o Judô?',
+      opts: ['Os cumprimentos e a faixa', 'Os socos e chutes perigosos', 'O tatame e o judogi'],
+      ans: 1,
+      exp: 'Mestre Kano retirou os socos e chutes perigosos do antigo jujutsu para criar o Judô ("Caminho da Suavidade") e formar cidadãos pacíficos!'
+    },
+    {
+      vol: 'v1', volName: 'Volume 1 • A Verdadeira Força', art: ARTS.force7v10,
+      q: 'Se um gigante tem Força 10 e você tem Força 7, como você vence no Judô?',
+      opts: ['Batendo de frente com toda a força', 'Cedendo espaço com equilíbrio para ele cair sozinho', 'Ficando parado e duro como pedra'],
+      ans: 1,
+      exp: 'Quando você cede passagem com equilíbrio, o gigante perde a firmeza e cai sozinho. A inteligência vence a força bruta!'
+    },
+    {
+      vol: 'v1', volName: 'Volume 1 • A Verdadeira Força', art: ARTS.seiza,
+      q: 'O que significa a palavra "Dojô" no Judô?',
+      opts: ['Lugar de iluminação, limpo e respeitoso', 'Campo de batalha de espadas', 'Sala de gritar e correr'],
+      ans: 0,
+      exp: 'Dojô significa "local de iluminação": um espaço limpo e respeitoso, com tatames sem frestas para proteger nossos pés.'
+    },
+    {
+      vol: 'v1', volName: 'Volume 1 • A Verdadeira Força', art: ARTS.seiza,
+      q: 'Como devemos cuidar das nossas unhas e do nosso judogi antes do treino?',
+      opts: ['Deixar unhas compridas e kimono sujo', 'Manter unhas curtinhas e roupa limpa', 'Não precisa dobrar o judogi'],
+      ans: 1,
+      exp: 'Unhas curtinhas e judogi limpo evitam ferimentos e mostram cuidado e respeito pelos colegas de treino!'
+    },
+    {
+      vol: 'v1', volName: 'Volume 1 • A Verdadeira Força', art: ARTS.seiza,
+      q: 'Na reverência sentada chamada "Seiza", onde colocamos as mãos para cumprimentar?',
+      opts: ['Atrás das costas', 'Diante dos joelhos, com os dedos virados para dentro', 'Em cima da cabeça'],
+      ans: 1,
+      exp: 'Em Seiza, sentamos nos calcanhares, apoiamos as mãos diante dos joelhos com os dedos para dentro e agradecemos ao amigo!'
+    },
+    {
+      vol: 'v1', volName: 'Volume 1 • A Verdadeira Força', art: ARTS.goldenRule,
+      q: 'Quando o Léo quis testar um golpe novo em um menino na rua, o que o Mestre Kano ensinou?',
+      opts: ['Pode testar golpes em quem não treina', 'Nunca teste golpes fora do dojô; o judô é um caminho de paz', 'Só vale derrubar os amigos no recreio'],
+      ans: 1,
+      exp: 'Fora do dojô, nunca testamos golpes em quem não treina. O judô só se justifica em perigo físico imediato!'
+    },
+
+    // VOLUME 2 (6 perguntas)
+    {
+      vol: 'v2', volName: 'Volume 2 • Judô sem Força Bruta', art: ARTS.randori,
+      q: 'Qual é a diferença entre a postura natural (Shizentai) e a defensiva (Jigotai)?',
+      opts: ['Shizentai tem pés a 30 cm (leve); Jigotai tem pés a 75 cm (base firme)', 'Shizentai é deitado e Jigotai é pulando', 'Não existe diferença entre elas'],
+      ans: 0,
+      exp: 'Na Shizentai (30 cm) ficamos leves para nos mover; na Jigotai (75 cm) abaixamos o quadril para ter uma base firme!'
+    },
+    {
+      vol: 'v2', volName: 'Volume 2 • Judô sem Força Bruta', art: ARTS.randori,
+      q: 'Como se chama o jeito certo de deslizar os pés pelo tatame sem juntar um pé no outro?',
+      opts: ['Tsugi-ashi', 'Kamehameha', 'Ippon-zume'],
+      ans: 0,
+      exp: 'No Tsugi-ashi, um pé guia e o outro segue deslizando pelo tatame sem cruzar ou juntar os pés!'
+    },
+    {
+      vol: 'v2', volName: 'Volume 2 • Judô sem Força Bruta', art: ARTS.ukemi,
+      q: 'Antes de aprender a projetar (derrubar), qual é a técnica mais importante para cair sem machucar a cabeça?',
+      opts: ['Ukemi (queixo no peito, costas curvadas e bater firme o braço)', 'Cair esticado com as mãos abertas para trás', 'Fechar os olhos e prender a respiração'],
+      ans: 0,
+      exp: 'No Ukemi, encostamos o queixo no peito, curvamos as costas e batemos firme o braço no tatame (PÁ!) para absorver o impacto.'
+    },
+    {
+      vol: 'v2', volName: 'Volume 2 • Judô sem Força Bruta', art: ARTS.doorLever,
+      q: 'Na lição da porta do Mestre Kano, onde é mais fácil empurrar para abri-la sem esforço?',
+      opts: ['Bem perto da dobradiça', 'Longe da dobradiça (ponto de apoio), usando o princípio da alavanca', 'Empurrando de cima para baixo'],
+      ans: 1,
+      exp: 'Longe do ponto de apoio e no ângulo certo, a porta gira suave! Assim funciona a alavanca nos golpes de judô.'
+    },
+    {
+      vol: 'v2', volName: 'Volume 2 • Judô sem Força Bruta', art: ARTS.doorLever,
+      q: 'Quais são as 3 etapas de um arremesso perfeito no Judô?',
+      opts: ['Gritar, correr e pular', '1. Kuzushi (desequilibrar), 2. Tsukuri (encaixar) e 3. Kake (projetar)', 'Segurar, empurrar e sentar'],
+      ans: 1,
+      exp: 'Primeiro tiramos o equilíbrio em uma das 8 direções (Kuzushi), depois encaixamos o corpo (Tsukuri) e projetamos (Kake)!'
+    },
+    {
+      vol: 'v2', volName: 'Volume 2 • Judô sem Força Bruta', art: ARTS.goldenRule,
+      q: 'Por que os golpes em pontos vitais (Atemi-waza) são proibidos nas lutas de treino?',
+      opts: ['Porque são muito fáceis', 'Porque podem machucar sério e ficam apenas nas formas tradicionais (Kata)', 'Porque demoram muito'],
+      ans: 1,
+      exp: 'Para manter todos seguros treinando juntos, golpes contundentes são proibidos no treino livre!'
+    },
+
+    // VOLUME 3 (6 perguntas)
+    {
+      vol: 'v3', volName: 'Volume 3 • O Segredo da Leveza', art: ARTS.randori,
+      q: 'O que é o "Randori" no Judô?',
+      opts: ['Uma briga valendo medalha de ouro', 'Prática livre para aprender e testar movimentos sem combinar antes', 'Uma dança com espadas'],
+      ans: 1,
+      exp: 'Randori é a prática livre onde treinamos ataque e defesa sem combinar antes, sempre cuidando do amigo!'
+    },
+    {
+      vol: 'v3', volName: 'Volume 3 • O Segredo da Leveza', art: ARTS.randori,
+      q: 'O que acontece quando um judoca fica duro e rígido de medo durante o Randori?',
+      opts: ['Ele fica invencível', 'Ele cansa rápido e fica fácil de ser desequilibrado', 'Ele ganha pontos extras'],
+      ans: 1,
+      exp: 'Quando ficamos rígidos, cansamos rápido! Com a postura natural Shizentai, o corpo fica solto e ágil.'
+    },
+    {
+      vol: 'v3', volName: 'Volume 3 • O Segredo da Leveza', art: ARTS.force7v10,
+      q: 'No Randori, o que devemos treinar primeiro: os arremessos em pé (Nage-waza) ou ir direto para o chão?',
+      opts: ['Ir direto para o chão sempre', 'Primeiro os arremessos em pé (Nage-waza)', 'Apenas correr em volta do tatame'],
+      ans: 1,
+      exp: 'Mestre Kano ensina que os arremessos vêm primeiro porque treinam o corpo e a mente a reagir a várias situações!'
+    },
+    {
+      vol: 'v3', volName: 'Volume 3 • O Segredo da Leveza', art: ARTS.force7v10,
+      q: 'Quando o amigo Caio avançou nervoso e usando força bruta em excesso, como o Léo conseguiu derrubá-lo?',
+      opts: ['Ficou mais bravo ainda que o Caio', 'Manteve a calma, observou a brecha e agiu rápido com leveza', 'Puxou a faixa do Caio'],
+      ans: 1,
+      exp: 'No randori, a mente alerta observa, espera a fúria do colega passar e decide rápido, sem hesitar!'
+    },
+    {
+      vol: 'v3', volName: 'Volume 3 • O Segredo da Leveza', art: ARTS.seiza,
+      q: 'Qual deve ser a quantidade de energia usada nos ombros, quadris e pernas durante o treino livre?',
+      opts: ['Toda a força máxima do mundo para machucar', 'Apenas a medida certa de energia necessária, sem força bruta', 'Zero energia'],
+      ans: 1,
+      exp: 'Usamos apenas a medida certa de energia para aplicar a técnica com elegância e segurança.'
+    },
+    {
+      vol: 'v3', volName: 'Volume 3 • O Segredo da Leveza', art: ARTS.seiza,
+      q: 'O que fazemos logo após derrubar um colega no Randori?',
+      opts: ['Rimos e saímos andando', 'Estendemos a mão para ajudar o amigo a levantar e cumprimentamos', 'Gritamos que somos campeões'],
+      ans: 1,
+      exp: 'No randori cuidamos sempre do amigo: ajudamos a levantar e agradecemos com respeito!'
+    },
+
+    // VOLUME 4 (6 perguntas)
+    {
+      vol: 'v4', volName: 'Volume 4 • A Coreografia do Kata', art: ARTS.kata,
+      q: 'O que significa a palavra "Kata" no Judô?',
+      opts: ['"Forma" — uma coreografia combinada de movimentos sem improvisos', 'Luta livre sem regras', 'O nó da faixa'],
+      ans: 0,
+      exp: 'Kata significa "forma": uma sequência combinada onde enxergamos os segredos da técnica com perfeição!'
+    },
+    {
+      vol: 'v4', volName: 'Volume 4 • A Coreografia do Kata', art: ARTS.kata,
+      q: 'No treino de Kata, quem é o "Tori" e quem é o "Uke"?',
+      opts: ['Tori é quem aplica a técnica; Uke é quem recebe e ajuda o amigo', 'Tori é o juiz e Uke é a plateia', 'Os dois ficam sentados olhando'],
+      ans: 0,
+      exp: 'Tori aplica o golpe e Uke recebe! Quando cooperamos como Uke, os dois aprendem juntos.'
+    },
+    {
+      vol: 'v4', volName: 'Volume 4 • A Coreografia do Kata', art: ARTS.kata,
+      q: 'Qual Kata é recomendado para iniciantes porque ensina o princípio de "Ju" (suavidade) sem precisar terminar em queda?',
+      opts: ['Ju no Kata (Formas de Gentileza)', 'Kime no Kata', 'Itsutsu no Kata'],
+      ans: 0,
+      exp: 'O Ju no Kata ensina a desviar a força com elegância e suavidade, perfeito para entender o espírito do judô!'
+    },
+    {
+      vol: 'v4', volName: 'Volume 4 • A Coreografia do Kata', art: ARTS.kodokanWorld,
+      q: 'Por que as 5 formas do "Itsutsu no Kata" são conhecidas apenas pelos números de 1 a 5?',
+      opts: ['Porque o Mestre Kano faleceu antes de dar nomes a elas, que imitam as forças da natureza', 'Porque ninguém sabe contar até 6', 'Porque são segredo militar'],
+      ans: 0,
+      exp: 'As 5 formas do Itsutsu no Kata imitam as ondas do mar, o vento e as forças do Universo!'
+    },
+    {
+      vol: 'v4', volName: 'Volume 4 • A Coreografia do Kata', art: ARTS.samurai,
+      q: 'No "Koshiki no Kata" (Formas Antigas), o que devemos imaginar que estamos vestindo para manter a postura tão firme e reta?',
+      opts: ['Uma roupa de astronauta', 'Uma armadura pesada de samurai', 'Uma capa de chuva'],
+      ans: 1,
+      exp: 'O Koshiki no Kata guarda a história dos samurais: imaginamos vestir uma armadura pesada sem dobrar demais o tronco!'
+    },
+    {
+      vol: 'v4', volName: 'Volume 4 • A Coreografia do Kata', art: ARTS.seiza,
+      q: 'Para qual lugar especial do dojô fazemos a reverência antes de iniciar qualquer Kata?',
+      opts: ['Para a janela', 'Para o Joseki (Shomen), o lugar de honra do dojô', 'Para a porta do vestiário'],
+      ans: 1,
+      exp: 'Todo Kata começa com respeito e reverência ao Joseki (Shomen), o lugar de honra do dojô!'
+    },
+
+    // VOLUME 5 (6 perguntas)
+    {
+      vol: 'v5', volName: 'Volume 5 • Judô Para a Vida Toda', art: ARTS.randori,
+      q: 'Qual é o nome da ginástica criada por Jigoro Kano para praticar mesmo em casa, nos dias sem treino no dojô?',
+      opts: ['Seiryoku Zen'yo Kokumin Taiiku', 'Zum-zum-zum', 'Kame-waza'],
+      ans: 0,
+      exp: 'É a ginástica Seiryoku Zen'yo Kokumin Taiiku, feita sozinho (Tandoku Renshu) ou em dupla (Sotai Renshu)!'
+    },
+    {
+      vol: 'v5', volName: 'Volume 5 • Judô Para a Vida Toda', art: ARTS.seiza,
+      q: 'Quando a Bia ficou tonta e sem fôlego no treino, o que o Léo aprendeu com a antiga arte chamada "Kappo"?',
+      opts: ['Sair correndo e deixar a amiga sozinha', 'Ajudar a amiga a respirar devagar, mantê-la aquecida e chamar um adulto ou médico', 'Fazer cócegas nela'],
+      ans: 1,
+      exp: 'O Kappo é a antiga arte de cuidar e socorrer: conferimos a respiração, mantemos o colega aquecido e chamamos um adulto!'
+    },
+    {
+      vol: 'v5', volName: 'Volume 5 • Judô Para a Vida Toda', art: ARTS.kodokanWorld,
+      q: 'O que aconteceu de histórico em 1909 na vida de Jigoro Kano?',
+      opts: ['Ele virou astronauta', 'Tornou-se o primeiro japonês no Comitê Olímpico Internacional, levando o judô ao mundo', 'Ele inventou o videogame'],
+      ans: 1,
+      exp: 'Em 1909, Mestre Kano entrou para o Comitê Olímpico Internacional e espalhou o Judô para crianças do mundo inteiro!'
+    },
+    {
+      vol: 'v5', volName: 'Volume 5 • Judô Para a Vida Toda', art: ARTS.eishoji,
+      q: 'Quantos andares tem o moderno Centro Internacional de Judô da Kodokan em Tóquio (inaugurado em 1984)?',
+      opts: ['2 andares', '8 andares (com o Memorial a Kano no 2º e o Dojô Principal no 7º)', '1 andar'],
+      ans: 1,
+      exp: 'O prédio da Kodokan em Tóquio tem 8 andares, recebendo judocas do mundo todo!'
+    },
+    {
+      vol: 'v5', volName: 'Volume 5 • Judô Para a Vida Toda', art: ARTS.force7v10,
+      q: 'O que significa o segundo grande lema do Judô, "Jita-Kyoei"?',
+      opts: ['Vencer a qualquer custo sozinho', 'Usar nossa energia para o bem-estar e benefício mútuo (nosso e dos amigos)', 'Nunca dividir os brinquedos'],
+      ans: 1,
+      exp: 'Jita-Kyoei significa "bem-estar e benefício mútuo": crescemos juntos ajudando uns aos outros!'
+    },
+    {
+      vol: 'v5', volName: 'Volume 5 • Judô Para a Vida Toda', art: ARTS.seiza,
+      q: 'No Mini-Dicionário do Pequeno Judoca, o que significa a sílaba "Do" da palavra Judô?',
+      opts: ['Caminho — o caminho da gentileza, respeito e equilíbrio para toda a vida', 'Dormir no tatame', 'Dobrar o joelho'],
+      ans: 0,
+      exp: '"Do" significa Caminho! O Judô não fica só no dia do campeonato — ele nos acompanha na escola, em casa e na vida toda.'
+    }
+  ];
+
+  // === STATE ===
+  let selectedBelt = BELTS[0];
+  let selectedVolume = VOLUMES[0];
+  let currentQuestions = [];
+  let qIndex = 0;
+  let score = 0;
+  let hits = 0;
+  let combo = 0;
+  let soundEnabled = true;
+  let previousScreen = 'screen-start';
+
+  // === AUDIO (Web Audio API Synth) ===
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq, type, duration, delay = 0) {
+    if (!soundEnabled) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  }
+
+  function sfxCorrect() {
+    playTone(523.25, 'triangle', 0.14, 0);
+    playTone(659.25, 'triangle', 0.14, 0.1);
+    playTone(783.99, 'triangle', 0.25, 0.2);
+  }
+
+  function sfxWrong() {
+    playTone(220, 'sawtooth', 0.18, 0);
+    playTone(185, 'sawtooth', 0.24, 0.14);
+  }
+
+  function sfxWin() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.28, i * 0.12));
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('btn-sound').textContent = soundEnabled ? '🔊 Som' : '🔇 Mudo';
+  }
+
+  // === RENDER HELPERS ===
+  function renderBeltGraphic(belt, width = 86, height = 16) {
+    return `
+      <span class="belt-graphic" style="width:${width}px; height:${height}px; background:${belt.base};">
+        <span class="belt-ponteira" style="background:${belt.tip}; width:${Math.round(width * 0.28)}px;"></span>
+      </span>
+    `;
+  }
+
+  function initSelectors() {
+    const beltContainer = document.getElementById('belt-selector');
+    beltContainer.innerHTML = BELTS.map(b => `
+      <button type="button" class="belt-option ${b.id === selectedBelt.id ? 'selected' : ''}" onclick="selectBelt('${b.id}')">
+        ${renderBeltGraphic(b, 84, 15)}
+        <span class="belt-label">${b.name}</span>
+      </button>
+    `).join('');
+
+    const volContainer = document.getElementById('volume-selector');
+    volContainer.innerHTML = VOLUMES.map(v => `
+      <button type="button" class="vol-btn ${v.master ? 'master-mode' : ''} ${v.id === selectedVolume.id ? 'selected' : ''}" onclick="selectVolume('${v.id}')">
+        <span class="vol-badge">${v.icon}</span>
+        <div>
+          <div class="vol-title">${v.title}</div>
+          <div class="vol-desc">${v.desc}</div>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  function selectBelt(id) {
+    selectedBelt = BELTS.find(b => b.id === id) || BELTS[0];
+    document.getElementById('mascot-belt').setAttribute('fill', selectedBelt.base);
+    document.getElementById('mascot-ponteira').setAttribute('fill', selectedBelt.tip);
+    initSelectors();
+    playTone(440, 'sine', 0.08);
+  }
+
+  function selectVolume(id) {
+    selectedVolume = VOLUMES.find(v => v.id === id) || VOLUMES[0];
+    initSelectors();
+    playTone(493.88, 'sine', 0.08);
+  }
+
+  function switchScreen(id) {
+    ['screen-start', 'screen-quiz', 'screen-result', 'screen-ranking'].forEach(s => {
+      document.getElementById(s).classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  // === GAME FLOW ===
+  function startQuiz() {
+    const rawName = document.getElementById('player-name').value.trim();
+    if (!rawName) {
+      const input = document.getElementById('player-name');
+      input.focus();
+      input.style.borderColor = 'var(--red)';
+      document.getElementById('mascot-speech').textContent = 'Ei, pequeno judoca! Escreva seu nome ali no campo antes de entrar no tatame!';
+      sfxWrong();
+      return;
+    }
+
+    if (selectedVolume.id === 'master') {
+      const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5);
+      currentQuestions = shuffled.slice(0, 10);
+    } else {
+      currentQuestions = QUESTIONS.filter(q => q.vol === selectedVolume.id);
+    }
+
+    qIndex = 0;
+    score = 0;
+    hits = 0;
+    combo = 0;
+
+    document.getElementById('hud-name').textContent = rawName;
+    document.getElementById('hud-belt-badge').innerHTML = renderBeltGraphic(selectedBelt, 54, 13);
+
+    switchScreen('screen-quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = currentQuestions[qIndex];
+    const total = currentQuestions.length;
+
+    document.getElementById('hud-progress-text').textContent = `${qIndex + 1} / ${total}`;
+    document.getElementById('hud-combo').textContent = `🔥 ${combo}x`;
+    document.getElementById('hud-score').textContent = `⭐ ${score} pts`;
+    document.getElementById('progress-bar').style.width = `${(qIndex / total) * 100}%`;
+
+    document.getElementById('question-art').innerHTML = q.art;
+    document.getElementById('question-vol-tag').textContent = q.volName;
+    document.getElementById('question-text').textContent = q.q;
+    document.getElementById('feedback-box').classList.add('hidden');
+
+    const letters = ['A', 'B', 'C'];
+    const optList = document.getElementById('options-list');
+    optList.innerHTML = q.opts.map((opt, idx) => `
+      <button type="button" class="opt-btn" onclick="answerQuestion(${idx})">
+        <span class="opt-letter">${letters[idx]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join('');
+  }
+
+  function answerQuestion(chosenIdx) {
+    const q = currentQuestions[qIndex];
+    const buttons = document.querySelectorAll('.opt-btn');
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === q.ans) btn.classList.add('correct');
+      else if (idx === chosenIdx) btn.classList.add('wrong');
+    });
+
+    const fbBox = document.getElementById('feedback-box');
+    const fbHeader = document.getElementById('feedback-header');
+    const fbText = document.getElementById('feedback-text');
+
+    if (chosenIdx === q.ans) {
+      hits++;
+      combo++;
+      const earned = 100 + (combo > 1 ? (combo - 1) * 20 : 0);
+      score += earned;
+      fbHeader.textContent = combo > 1
+        ? `🎉 Ippon! +${earned} pontos (Combo ${combo}x!)`
+        : `🎉 Ippon! +${earned} pontos!`;
+      fbBox.style.background = '#dcfce7';
+      sfxCorrect();
+    } else {
+      combo = 0;
+      fbHeader.textContent = '🥋 Quase lá! Veja a dica do Mestre Kano:';
+      fbBox.style.background = '#fef9c3';
+      sfxWrong();
+    }
+
+    document.getElementById('hud-combo').textContent = `🔥 ${combo}x`;
+    document.getElementById('hud-score').textContent = `⭐ ${score} pts`;
+    fbText.textContent = q.exp;
+
+    const isLast = qIndex === currentQuestions.length - 1;
+    document.getElementById('btn-next').textContent = isLast ? '🏆 Ver Meu Diploma!' : 'Próximo Desafio ➔';
+    fbBox.classList.remove('hidden');
+  }
+
+  function nextQuestion() {
+    qIndex++;
+    if (qIndex < currentQuestions.length) {
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function finishQuiz() {
+    const playerName = document.getElementById('player-name').value.trim();
+    const total = currentQuestions.length;
+    const pct = Math.round((hits / total) * 100);
+
+    let rankTitle = 'Aprendiz do Tatame';
+    if (pct === 100) rankTitle = 'Mestre da Suavidade';
+    else if (pct >= 80) rankTitle = 'Guardião Kodokan';
+    else if (pct >= 50) rankTitle = 'Judoca Corajoso';
+
+    document.getElementById('res-name').textContent = playerName;
+    document.getElementById('res-belt-graphic').innerHTML = renderBeltGraphic(selectedBelt, 96, 18);
+    document.getElementById('res-belt-label').textContent = `Faixa ${selectedBelt.name}`;
+    document.getElementById('res-points').textContent = score;
+    document.getElementById('res-hits').textContent = `${hits}/${total}`;
+    document.getElementById('res-rank-title').textContent = rankTitle;
+    document.getElementById('res-vol-seal').textContent = selectedVolume.id === 'master' ? 'MESTRE' : selectedVolume.id.toUpperCase();
+
+    document.getElementById('res-message').textContent =
+      `Concluiu com sucesso o "${selectedVolume.title}" da Judô Maya, demonstrando equilíbrio, suavidade e respeito aos ensinamentos do Mestre Jigoro Kano!`;
+
+    saveScore({
+      name: playerName,
+      belt: selectedBelt,
+      volume: selectedVolume.title,
+      score,
+      hits: `${hits}/${total}`,
+      date: new Date().toLocaleDateString('pt-BR')
+    });
+
+    switchScreen('screen-result');
+    sfxWin();
+    launchConfetti();
+  }
+
+  function resetToStart() {
+    switchScreen('screen-start');
+  }
+
+  // === RANKING (LOCALSTORAGE) ===
+  function getScores() {
+    try {
+      return JSON.parse(localStorage.getItem('judo_maya_scores') || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function saveScore(entry) {
+    const list = getScores();
+    list.push(entry);
+    list.sort((a, b) => b.score - a.score);
+    localStorage.setItem('judo_maya_scores', JSON.stringify(list.slice(0, 30)));
+  }
+
+  function showRanking() {
+    const active = ['screen-start', 'screen-quiz', 'screen-result'].find(id => !document.getElementById(id).classList.contains('hidden'));
+    if (active) previousScreen = active;
+
+    const list = getScores();
+    const container = document.getElementById('ranking-list');
+    if (list.length === 0) {
+      container.innerHTML = `<p style="text-align:center; padding:24px; color:var(--muted); font-weight:800;">Nenhum judoca jogou ainda. Seja o primeiro a conquistar seu diploma!</p>`;
+    } else {
+      container.innerHTML = list.map((item, idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}º`;
+        return `
+          <div class="rank-row">
+            <div class="rank-left">
+              <span class="rank-pos">${medal}</span>
+              ${renderBeltGraphic(item.belt, 54, 13)}
+              <div>
+                <div style="font-weight:900; color:var(--navy);">${item.name} <span style="font-size:0.75rem; color:var(--muted);">(${item.belt.name})</span></div>
+                <div style="font-size:0.74rem; font-weight:700; color:var(--muted);">${item.volume} • Acertos: ${item.hits}</div>
+              </div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.1rem; color:var(--blue-belt);">${item.score} pts</div>
+          </div>
+        `;
+      }).join('');
+    }
+    switchScreen('screen-ranking');
+  }
+
+  function backFromRanking() {
+    switchScreen(previousScreen);
+  }
+
+  function clearRanking() {
+    if (confirm('Deseja apagar o placar salvo neste aparelho?')) {
+      localStorage.removeItem('judo_maya_scores');
+      showRanking();
+    }
+  }
+
+  // === CONFETTI ===
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#f5b727', '#1d63b8', '#2a9d8f', '#e63946', '#fb8500'];
+    const pieces = Array.from({ length: 90 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: 8 + Math.random() * 8,
+      h: 6 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: 2.5 + Math.random() * 4,
+      vx: -2 + Math.random() * 4,
+      rot: Math.random() * 360
+    }));
+
+    let frames = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += 4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frames++;
+      if (frames < 160) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+  }
+
+  initSelectors();
+</script>
+</body>
+</html>
