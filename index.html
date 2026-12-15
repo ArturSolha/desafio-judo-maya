@@ -55,7 +55,7 @@
 
   .app-shell {
     width: 100%;
-    max-width: 980px;
+    max-width: 1020px;
     margin: 0 auto;
   }
 
@@ -124,6 +124,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    text-decoration: none;
   }
 
   .icon-btn:hover {
@@ -131,15 +132,21 @@
     transform: translateY(-1px);
   }
 
-  /* Navigation Tabs */
+  /* Navigation Tabs (5 Abas) */
   .nav-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
     margin-bottom: 16px;
   }
 
-  @media (max-width: 680px) {
+  @media (max-width: 820px) {
+    .nav-tabs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
     .nav-tabs {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -149,9 +156,9 @@
     background: #fff;
     border: 3px solid #cbd5e1;
     border-radius: 16px;
-    padding: 10px 12px;
+    padding: 10px 10px;
     font-family: 'Fredoka', sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     color: var(--navy);
     cursor: pointer;
     box-shadow: 0 4px 0 #cbd5e1;
@@ -159,7 +166,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
   }
 
   .tab-btn:hover {
@@ -428,6 +435,75 @@
   .btn-start:active {
     transform: translateY(4px);
     box-shadow: 0 2px 0 #14284b;
+  }
+
+  /* === GIBIS READER (LEITOR EMBUTIDO DO GOOGLE DRIVE) === */
+  .gibi-selector-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .gibi-selector-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .gibi-vol-btn {
+    background: #f8fafc;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 9px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.14s ease;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .gibi-vol-btn:hover {
+    border-color: var(--blue-belt);
+    transform: translateY(-2px);
+  }
+
+  .gibi-vol-btn.active {
+    background: #eff6ff;
+    border-color: var(--blue-belt);
+    box-shadow: 0 4px 0 var(--blue-belt);
+  }
+
+  .gibi-viewer-box {
+    background: #1e293b;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid var(--navy);
+    position: relative;
+  }
+
+  .gibi-toolbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .gibi-iframe {
+    width: 100%;
+    height: 640px;
+    border: none;
+    display: block;
+    background: #0f172a;
+  }
+
+  @media (max-width: 600px) {
+    .gibi-iframe {
+      height: 480px;
+    }
   }
 
   /* Quiz HUD */
@@ -1086,7 +1162,7 @@
 
   @media print {
     body { background: #fff !important; padding: 0; }
-    .topbar, .nav-tabs, .result-actions, .sync-badge, #screen-start, #screen-quiz, #screen-ranking, #screen-judogi, #screen-cerimonial, #screen-contagem { display: none !important; }
+    .topbar, .nav-tabs, .result-actions, .sync-badge, #screen-start, #screen-quiz, #screen-ranking, #screen-judogi, #screen-cerimonial, #screen-contagem, #screen-gibis { display: none !important; }
     .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
     .diploma { border: 8px double #14284b !important; }
   }
@@ -1103,7 +1179,7 @@
       <div class="brand-badge">🥋</div>
       <div>
         <div class="brand-title font-display">Desafio Judô Maya</div>
-        <div class="brand-sub">Coleção Kodokan • Tatame Interativo & Placar Online</div>
+        <div class="brand-sub">Coleção Kodokan • Gibis, Tatame Interativo & Placar Online</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1112,9 +1188,10 @@
     </div>
   </header>
 
-  <!-- NAVIGATION TABS -->
+  <!-- NAVIGATION TABS (5 ABAS) -->
   <nav class="nav-tabs" aria-label="Atividades do Judô Maya">
-    <button type="button" class="tab-btn active" id="tab-quiz" onclick="openMainTab('quiz')">📚 Quiz Kodokan</button>
+    <button type="button" class="tab-btn active" id="tab-quiz" onclick="openMainTab('quiz')">🎯 Quiz Kodokan</button>
+    <button type="button" class="tab-btn" id="tab-gibis" onclick="openMainTab('gibis')">📖 Ler Gibis (5 Vols)</button>
     <button type="button" class="tab-btn" id="tab-judogi" onclick="openMainTab('judogi')">👘 Partes do Judogi</button>
     <button type="button" class="tab-btn" id="tab-cerimonial" onclick="openMainTab('cerimonial')">🙇 Cerimonial & Etiqueta</button>
     <button type="button" class="tab-btn" id="tab-contagem" onclick="openMainTab('contagem')">🔢 Contagem & Uchikomi</button>
@@ -1127,7 +1204,7 @@
     <div class="hero-grid">
       <div class="sensei-stage">
         <div class="speech-bubble" id="mascot-speech">
-          Olá, pequeno judoca! Escolha sua faixa, o volume ou explore as abas de Judogi, Cerimonial e Contagem!
+          Olá, pequeno judoca! Leia os gibis na aba <strong>📖 Ler Gibis</strong> e depois teste seus conhecimentos aqui!
         </div>
         <svg viewBox="0 0 240 220" width="205" height="190" aria-label="Mestre Jigoro Kano e Léo">
           <rect x="15" y="15" width="210" height="190" rx="18" fill="#fffbeb" stroke="#cbd5e1" stroke-width="2"/>
@@ -1162,6 +1239,9 @@
             <path d="M32 42 Q36 46 40 42" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
           </g>
         </svg>
+        <button type="button" class="btn-secondary" style="margin-top:10px; font-size:0.88rem; padding:9px 12px;" onclick="openMainTab('gibis')">
+          📖 Ler Gibis Antes de Jogar
+        </button>
       </div>
 
       <div class="form-section">
@@ -1184,6 +1264,45 @@
       </div>
     </div>
   </main>
+
+  <!-- ========================================================= -->
+  <!-- TAB 2: LEITOR INTERATIVO DOS 5 GIBIS (GOOGLE DRIVE)       -->
+  <!-- ========================================================= -->
+  <section id="screen-gibis" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div>
+        <h2 class="font-display" style="color:var(--navy); font-size:1.5rem;">📖 Gibis da Coleção Kodokan</h2>
+        <p style="font-size:0.86rem; color:var(--muted); font-weight:700;">
+          Leia os quadrinhos diretamente aqui no celular, tablet ou computador — sem precisar baixar nada!
+        </p>
+      </div>
+      <button type="button" class="btn-start" style="width:auto; padding:10px 18px; font-size:0.95rem;" id="btn-gibi-to-quiz" onclick="goToQuizFromGibi()">
+        🎯 Jogar Quiz deste Volume!
+      </button>
+    </div>
+
+    <div class="gibi-selector-bar" id="gibi-selector-bar"></div>
+
+    <div class="gibi-viewer-box">
+      <div class="gibi-toolbar">
+        <div style="font-weight:900; font-size:0.92rem; color:var(--gold);" id="gibi-current-title">
+          Volume 1: A Verdadeira Força
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="gibi-external-link" href="#" target="_blank" rel="noopener noreferrer" class="icon-btn" style="padding:6px 11px; font-size:0.8rem;">
+            ↗️ Abrir em Tela Cheia
+          </a>
+        </div>
+      </div>
+      <iframe
+        id="gibi-iframe"
+        class="gibi-iframe"
+        src=""
+        allow="autoplay"
+        title="Leitor de Quadrinhos Judô Maya">
+      </iframe>
+    </div>
+  </section>
 
   <!-- SCREEN 2: QUIZ -->
   <section id="screen-quiz" class="card hidden">
@@ -1282,7 +1401,7 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- TAB 2: PARTES DO JUDOGI (ILUSTRAÇÃO + ÁUDIO + QUIZ)       -->
+  <!-- TAB 3: PARTES DO JUDOGI (ILUSTRAÇÃO + ÁUDIO + QUIZ)       -->
   <!-- ========================================================= -->
   <section id="screen-judogi" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -1296,11 +1415,10 @@
       </div>
     </div>
 
-    <!-- Explore Mode -->
     <div id="judogi-explore-view" class="judogi-layout">
       <div class="judogi-diagram-box">
         <svg viewBox="0 0 260 360" width="245" height="340" aria-label="Diagrama do Judogi">
-          <!-- Zori (Chinelo) -->
+          <!-- Zori -->
           <g class="hotspot" onclick="selectJudogiPart('zori')">
             <rect x="18" y="305" width="22" height="42" rx="10" fill="#fde68a" stroke="#14284b" stroke-width="2"/>
             <path d="M22 320 Q29 312 36 320" stroke="#e63946" stroke-width="3" fill="none"/>
@@ -1309,33 +1427,30 @@
             <text x="43" y="357" text-anchor="middle" font-size="10" font-weight="900" fill="#14284b">ZORI</text>
           </g>
 
-          <!-- Shitabaki / Zubon (Calça) -->
+          <!-- Shitabaki / Zubon -->
           <path d="M92 175 L168 175 L178 320 L144 320 L130 225 L116 320 L82 320 Z" fill="#ffffff" stroke="#14284b" stroke-width="2.5"/>
-          <!-- Hizaate (Reforço do joelho) -->
           <rect x="87" y="238" width="26" height="34" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
           <rect x="147" y="238" width="26" height="34" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
 
-          <!-- Uwagi (Casaco) -->
+          <!-- Uwagi -->
           <path d="M72 45 L188 45 L235 105 L212 128 L176 92 L176 195 L84 195 L84 92 L48 128 L25 105 Z" fill="#ffffff" stroke="#14284b" stroke-width="2.5"/>
-          <!-- Yoko (Abertura lateral) -->
           <line x1="84" y1="168" x2="84" y2="195" stroke="#e63946" stroke-width="3.5"/>
           <line x1="176" y1="168" x2="176" y2="195" stroke="#e63946" stroke-width="3.5"/>
-          <!-- Sashi-ita (Reforço barra) -->
           <rect x="86" y="176" width="88" height="17" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
 
-          <!-- Eri (Gola) & Shinita -->
+          <!-- Eri & Shinita -->
           <path d="M108 45 L130 128 L152 45" fill="none" stroke="#14284b" stroke-width="7"/>
           <path d="M108 45 L130 128 L152 45" fill="none" stroke="#cbd5e1" stroke-width="3"/>
 
-          <!-- Zekken (Identificação costas - mini selo no peito/ombro para referência) -->
+          <!-- Zekken -->
           <rect x="145" y="74" width="24" height="18" rx="2" fill="#eff6ff" stroke="#1d63b8" stroke-width="1.5"/>
           <text x="157" y="86" text-anchor="middle" font-size="7" font-weight="900" fill="#1d63b8">MAYA</text>
 
-          <!-- Obi (Faixa) -->
+          <!-- Obi -->
           <rect x="82" y="132" width="96" height="14" rx="3" fill="#1d63b8" stroke="#14284b" stroke-width="2"/>
           <path d="M122 146 L112 174 M138 146 L148 174" stroke="#1d63b8" stroke-width="6" stroke-linecap="round"/>
 
-          <!-- Hotspots numerados -->
+          <!-- Hotspots -->
           <g class="hotspot" id="hs-eri" onclick="selectJudogiPart('eri')">
             <circle cx="122" cy="76" r="10" fill="#14284b"/><text x="122" y="80" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">1</text>
           </g>
@@ -1383,7 +1498,6 @@
       </div>
     </div>
 
-    <!-- Quiz Mode for Judogi -->
     <div id="judogi-quiz-view" class="hidden">
       <div style="background:#eff6ff; border:2.5px solid var(--blue-belt); border-radius:20px; padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1399,7 +1513,7 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- TAB 3: CERIMONIAL & ETIQUETA (3 MÓDULOS + MINI-JOGOS)     -->
+  <!-- TAB 4: CERIMONIAL & ETIQUETA (3 MÓDULOS + MINI-JOGOS)     -->
   <!-- ========================================================= -->
   <section id="screen-cerimonial" class="card hidden">
     <h2 class="font-display" style="color:var(--navy); font-size:1.5rem; margin-bottom:4px;">🙇 Cerimonial & Etiqueta do Dojô</h2>
@@ -1415,10 +1529,8 @@
       <button type="button" class="sub-pill" id="pill-fala" onclick="setCeremonyTab('fala')">💬 Jogo: O que eu digo agora?</button>
     </div>
 
-    <!-- Cards Container for Modules 1, 2, 3 -->
     <div id="ceremony-cards-container" class="ceremony-grid"></div>
 
-    <!-- Mini-Game 1: Monte a Fila -->
     <div id="game-monte-fila" class="hidden">
       <div style="background:#fefce8; border:2.5px solid var(--gold-dark); border-radius:20px; padding:18px;">
         <h3 class="font-display" style="color:var(--navy); font-size:1.25rem; margin-bottom:6px;">🧩 Mini-Jogo: Monte a Fila na Ordem Certa!</h3>
@@ -1434,7 +1546,6 @@
       </div>
     </div>
 
-    <!-- Mini-Game 2: O que eu digo agora? -->
     <div id="game-oque-digo" class="hidden">
       <div style="background:#f0f9ff; border:2.5px solid var(--blue-belt); border-radius:20px; padding:18px; text-align:center;">
         <h3 class="font-display" style="color:var(--navy); font-size:1.25rem; margin-bottom:6px;">💬 Mini-Jogo: O que eu digo agora?</h3>
@@ -1448,7 +1559,7 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- TAB 4: CONTAGEM EM JAPONÊS & MINI-JOGO UCHIKOMI           -->
+  <!-- TAB 5: CONTAGEM EM JAPONÊS & MINI-JOGO UCHIKOMI           -->
   <!-- ========================================================= -->
   <section id="screen-contagem" class="card hidden">
     <h2 class="font-display" style="color:var(--navy); font-size:1.5rem; margin-bottom:4px;">🔢 Contagem em Japonês & Uchikomi</h2>
@@ -1461,7 +1572,6 @@
       <button type="button" class="sub-pill" id="mode-osaekomi" onclick="setCountMode('osaekomi')">⏱️ Imobilização (Osaekomi: Yon e Nana)</button>
     </div>
 
-    <!-- Uchikomi Interactive Arena -->
     <div class="uchikomi-arena">
       <div style="font-size:0.82rem; font-weight:900; color:var(--navy); text-transform:uppercase;" id="count-mode-note">
         Modo Aquecimento / Uchikomi: usa Shi (4) e Shichi (7)
@@ -1469,13 +1579,11 @@
 
       <svg id="uchikomi-svg" viewBox="0 0 240 130" width="230" height="125" style="margin:8px auto; display:block;">
         <rect x="10" y="95" width="220" height="25" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
-        <!-- Uke (Parceiro) -->
         <g id="uke-fig" transform="translate(135, 28)">
           <circle cx="24" cy="18" r="13" fill="#fde68a" stroke="#14284b" stroke-width="2"/>
           <rect x="10" y="31" width="28" height="36" rx="5" fill="#e2e8f0" stroke="#14284b" stroke-width="2"/>
           <rect x="10" y="48" width="28" height="6" fill="#14284b"/>
         </g>
-        <!-- Tori (Judoca aplicando entrada) -->
         <g id="tori-fig" transform="translate(65, 28)">
           <circle cx="24" cy="18" r="13" fill="#eab38f" stroke="#14284b" stroke-width="2"/>
           <rect x="10" y="31" width="28" height="36" rx="5" fill="#ffffff" stroke="#14284b" stroke-width="2"/>
@@ -1518,6 +1626,15 @@
 <script>
   // === URL DA PLANILHA GOOGLE (APPS SCRIPT) ===
   const GOOGLE_SHEETS_API = "https://script.google.com/macros/s/AKfycbxhTbR_Q6wqOU2PicHbmjHg_JoaiQftyQH7OT4E9CvjtfKokKfcKFCZdFixMvDN5w-b/exec";
+
+  // === LINKS DOS 5 GIBIS NO GOOGLE DRIVE ===
+  const GIBIS = [
+    { id: 'v1', short: 'Volume 1', title: 'Volume 1: A Verdadeira Força', icon: '📘', fileId: '1LTYXyNtuWtQTD5Pjmjlgww9PYHY7UC5y' },
+    { id: 'v2', short: 'Volume 2', title: 'Volume 2: Judô sem Força Bruta', icon: '📗', fileId: '1cbYDoygK2L-MS92sVJEkG_kkgXnb2R1Z' },
+    { id: 'v3', short: 'Volume 3', title: 'Volume 3: O Segredo da Leveza', icon: '📙', fileId: '1oQSuxLz82c8h2ps1yq_dGg-BPnSkuXS0' },
+    { id: 'v4', short: 'Volume 4', title: 'Volume 4: A Coreografia do Kata', icon: '📕', fileId: '12E2m63WGm9wKZMQudoXPHZu_om33sjYO' },
+    { id: 'v5', short: 'Volume 5', title: 'Volume 5: Judô Para a Vida Toda', icon: '📓', fileId: '1ODO1mx3WDvFAR_eap9JtyXakJKqU_4Iy' }
+  ];
 
   // === 1. AS 12 GRADUAÇÕES NA ORDEM EXATA ===
   const BELTS = [
@@ -1842,6 +1959,7 @@
   // === STATE ===
   let selectedBelt = BELTS[0];
   let selectedVolume = VOLUMES[0];
+  let selectedGibi = GIBIS[0];
   let currentQuestions = [];
   let qIndex = 0;
   let score = 0;
@@ -1937,10 +2055,10 @@
 
   // === NAVIGATION ===
   function hideAllScreens() {
-    ['screen-start', 'screen-quiz', 'screen-result', 'screen-ranking', 'screen-judogi', 'screen-cerimonial', 'screen-contagem'].forEach(id => {
+    ['screen-start', 'screen-gibis', 'screen-quiz', 'screen-result', 'screen-ranking', 'screen-judogi', 'screen-cerimonial', 'screen-contagem'].forEach(id => {
       document.getElementById(id).classList.add('hidden');
     });
-    ['tab-quiz', 'tab-judogi', 'tab-cerimonial', 'tab-contagem'].forEach(id => {
+    ['tab-quiz', 'tab-gibis', 'tab-judogi', 'tab-cerimonial', 'tab-contagem'].forEach(id => {
       document.getElementById(id).classList.remove('active');
     });
   }
@@ -1950,6 +2068,10 @@
     if (tab === 'quiz') {
       document.getElementById('tab-quiz').classList.add('active');
       document.getElementById('screen-start').classList.remove('hidden');
+    } else if (tab === 'gibis') {
+      document.getElementById('tab-gibis').classList.add('active');
+      document.getElementById('screen-gibis').classList.remove('hidden');
+      renderGibiReader();
     } else if (tab === 'judogi') {
       document.getElementById('tab-judogi').classList.add('active');
       document.getElementById('screen-judogi').classList.remove('hidden');
@@ -1963,6 +2085,34 @@
       document.getElementById('screen-contagem').classList.remove('hidden');
       renderNumbersGrid();
     }
+  }
+
+  // === GIBIS READER LOGIC ===
+  function renderGibiReader() {
+    const bar = document.getElementById('gibi-selector-bar');
+    bar.innerHTML = GIBIS.map(g => `
+      <button type="button" class="gibi-vol-btn ${g.id === selectedGibi.id ? 'active' : ''}" onclick="selectGibi('${g.id}')">
+        <div style="font-size:1.35rem;">${g.icon}</div>
+        <div style="font-weight:900; font-size:0.84rem; color:var(--navy);">${g.short}</div>
+      </button>
+    `).join('');
+
+    document.getElementById('gibi-current-title').textContent = `${selectedGibi.icon} ${selectedGibi.title}`;
+    document.getElementById('btn-gibi-to-quiz').textContent = `🎯 Jogar Quiz do ${selectedGibi.short}!`;
+    document.getElementById('gibi-iframe').src = `https://drive.google.com/file/d/${selectedGibi.fileId}/preview`;
+    document.getElementById('gibi-external-link').href = `https://drive.google.com/file/d/${selectedGibi.fileId}/view`;
+  }
+
+  function selectGibi(id) {
+    selectedGibi = GIBIS.find(g => g.id === id) || GIBIS[0];
+    playTone(523.25, 'sine', 0.08);
+    renderGibiReader();
+  }
+
+  function goToQuizFromGibi() {
+    selectVolume(selectedGibi.id);
+    openMainTab('quiz');
+    document.getElementById('mascot-speech').textContent = `Você leu o ${selectedGibi.title}! Agora digite seu nome e clique em Hajime para testar seus conhecimentos!`;
   }
 
   // === RENDER HELPERS ===
@@ -2010,7 +2160,7 @@
   }
 
   function switchScreen(id) {
-    ['screen-start', 'screen-quiz', 'screen-result', 'screen-ranking'].forEach(s => {
+    ['screen-start', 'screen-gibis', 'screen-quiz', 'screen-result', 'screen-ranking'].forEach(s => {
       document.getElementById(s).classList.add('hidden');
     });
     document.getElementById(id).classList.remove('hidden');
@@ -2424,7 +2574,6 @@
     document.getElementById('uchikomi-num').textContent = `${uchikomiCount} / 10`;
     document.getElementById('uchikomi-word').textContent = `${word.toUpperCase()}! (${item.pron})`;
 
-    // Animação do Tori entrando no golpe
     const tori = document.getElementById('tori-fig');
     tori.setAttribute('transform', 'translate(102, 24) rotate(-8 24 40)');
     setTimeout(() => tori.setAttribute('transform', 'translate(65, 28)'), 260);
@@ -2489,7 +2638,7 @@
   }
 
   async function showRanking() {
-    const active = ['screen-start', 'screen-quiz', 'screen-result', 'screen-judogi', 'screen-cerimonial', 'screen-contagem'].find(id => !document.getElementById(id).classList.contains('hidden'));
+    const active = ['screen-start', 'screen-gibis', 'screen-quiz', 'screen-result', 'screen-judogi', 'screen-cerimonial', 'screen-contagem'].find(id => !document.getElementById(id).classList.contains('hidden'));
     if (active) previousScreen = active;
 
     hideAllScreens();
