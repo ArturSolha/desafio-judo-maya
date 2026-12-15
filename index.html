@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Desafio Judô Maya • Coleção Kodokan</title>
+<title>Desafio Judô Maya • Coleção Kodokan & Tatame Interativo</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
 
   :root {
     --bg-tatami: #f4f1ea;
-    --tatami-line: #e2dccf;
     --navy: #14284b;
     --navy-light: #234175;
     --gold: #f5b727;
@@ -19,6 +18,11 @@
     --green-dark: #1f7a6f;
     --blue-belt: #1d63b8;
     --grey-belt: #7c858e;
+    --yellow-belt: #facc15;
+    --orange-belt: #f97316;
+    --green-belt: #16a34a;
+    --purple-belt: #7e22ce;
+    --brown-belt: #78350f;
     --card-bg: #ffffff;
     --text: #1e293b;
     --muted: #64748b;
@@ -42,7 +46,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 16px;
+    padding: 14px;
   }
 
   h1, h2, h3, .font-display {
@@ -51,7 +55,7 @@
 
   .app-shell {
     width: 100%;
-    max-width: 920px;
+    max-width: 980px;
     margin: 0 auto;
   }
 
@@ -62,11 +66,11 @@
     align-items: center;
     background: var(--navy);
     color: #fff;
-    padding: 12px 20px;
+    padding: 12px 18px;
     border-radius: 20px;
     box-shadow: 0 8px 20px rgba(20, 40, 75, 0.18);
-    margin-bottom: 18px;
-    gap: 12px;
+    margin-bottom: 14px;
+    gap: 10px;
     flex-wrap: wrap;
   }
 
@@ -91,7 +95,6 @@
   .brand-title {
     font-size: 1.25rem;
     font-weight: 700;
-    letter-spacing: 0.3px;
   }
 
   .brand-sub {
@@ -104,17 +107,18 @@
     display: flex;
     gap: 8px;
     align-items: center;
+    flex-wrap: wrap;
   }
 
   .icon-btn {
     background: rgba(255, 255, 255, 0.14);
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.22);
     color: #fff;
-    padding: 8px 14px;
+    padding: 8px 13px;
     border-radius: 14px;
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     cursor: pointer;
     transition: all 0.15s ease;
     display: inline-flex;
@@ -123,15 +127,58 @@
   }
 
   .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.26);
     transform: translateY(-1px);
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 680px) {
+    .nav-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .tab-btn {
+    background: #fff;
+    border: 3px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 10px 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    color: var(--navy);
+    cursor: pointer;
+    box-shadow: 0 4px 0 #cbd5e1;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--blue-belt);
+    transform: translateY(-1px);
+  }
+
+  .tab-btn.active {
+    background: var(--navy);
+    color: var(--gold);
+    border-color: var(--navy);
+    box-shadow: 0 4px 0 #091326;
   }
 
   /* Main Card */
   .card {
     background: var(--card-bg);
     border-radius: 28px;
-    padding: 26px;
+    padding: 24px;
     box-shadow: 0 12px 32px rgba(20, 40, 75, 0.12);
     border: 3px solid #e5e7eb;
     position: relative;
@@ -145,12 +192,12 @@
   /* Start Screen */
   .hero-grid {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: 24px;
-    align-items: center;
+    grid-template-columns: 0.95fr 1.35fr;
+    gap: 22px;
+    align-items: start;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 780px) {
     .hero-grid {
       grid-template-columns: 1fr;
     }
@@ -170,7 +217,7 @@
     border: 2.5px solid var(--navy);
     border-radius: 18px;
     padding: 10px 14px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 800;
     color: var(--navy);
     margin-bottom: 10px;
@@ -192,12 +239,12 @@
   .form-section {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 15px;
   }
 
   .label-title {
     font-weight: 900;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--navy);
     margin-bottom: 6px;
     display: flex;
@@ -209,14 +256,13 @@
 
   .name-input {
     width: 100%;
-    padding: 13px 16px;
+    padding: 12px 16px;
     font-size: 1.05rem;
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
     border-radius: 16px;
     border: 3px solid #cbd5e1;
     outline: none;
-    transition: border-color 0.2s;
     color: var(--navy);
   }
 
@@ -225,25 +271,25 @@
     background: #f8fafc;
   }
 
-  /* Belt Selector with Ponteiras */
+  /* 12 Belts Grid */
   .belt-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+    gap: 7px;
   }
 
   .belt-option {
     border: 2.5px solid #e2e8f0;
     background: #f8fafc;
-    border-radius: 14px;
-    padding: 8px 10px;
+    border-radius: 13px;
+    padding: 7px 8px;
     cursor: pointer;
     text-align: center;
-    transition: all 0.15s ease;
+    transition: all 0.14s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
 
   .belt-option:hover {
@@ -254,12 +300,12 @@
   .belt-option.selected {
     border-color: var(--navy);
     background: #eff6ff;
-    box-shadow: 0 4px 0 var(--navy);
+    box-shadow: 0 3px 0 var(--navy);
   }
 
   .belt-graphic {
-    width: 86px;
-    height: 16px;
+    width: 82px;
+    height: 15px;
     border-radius: 4px;
     border: 2px solid #1e293b;
     position: relative;
@@ -270,13 +316,13 @@
   }
 
   .belt-ponteira {
-    width: 24px;
+    width: 22px;
     height: 100%;
-    border-left: 1.5px solid rgba(0, 0, 0, 0.25);
+    border-left: 1.5px solid rgba(0, 0, 0, 0.28);
   }
 
   .belt-label {
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     font-weight: 900;
     color: var(--navy);
     line-height: 1.15;
@@ -289,7 +335,7 @@
     gap: 8px;
   }
 
-  @media (max-width: 500px) {
+  @media (max-width: 520px) {
     .volume-grid {
       grid-template-columns: 1fr;
     }
@@ -299,13 +345,13 @@
     border: 2.5px solid #e2e8f0;
     background: #ffffff;
     border-radius: 14px;
-    padding: 9px 12px;
+    padding: 8px 11px;
     cursor: pointer;
     text-align: left;
     transition: all 0.15s ease;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
   }
 
   .vol-btn:hover {
@@ -340,18 +386,18 @@
   }
 
   .vol-badge {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     flex-shrink: 0;
   }
 
   .vol-title {
     font-weight: 900;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     color: var(--navy);
   }
 
   .vol-desc {
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 700;
     color: var(--muted);
   }
@@ -362,9 +408,9 @@
     color: #14284b;
     border: 3px solid #14284b;
     border-radius: 18px;
-    padding: 15px 24px;
+    padding: 14px 22px;
     font-family: 'Fredoka', sans-serif;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 6px 0 #14284b;
@@ -489,7 +535,7 @@
   }
 
   .question-text {
-    font-size: 1.22rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--navy);
     line-height: 1.35;
@@ -506,10 +552,10 @@
     background: #fff;
     border: 3px solid #cbd5e1;
     border-radius: 16px;
-    padding: 14px 18px;
+    padding: 13px 16px;
     text-align: left;
     font-family: 'Nunito', sans-serif;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 800;
     color: var(--navy);
     cursor: pointer;
@@ -578,12 +624,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    animation: popIn 0.25s ease;
-  }
-
-  @keyframes popIn {
-    from { transform: scale(0.96); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
   }
 
   .feedback-header {
@@ -613,8 +653,245 @@
     box-shadow: 0 4px 0 #091326;
   }
 
-  .btn-next:hover {
-    background: var(--navy-light);
+  /* === JUDOGI INTERACTIVE MODULE === */
+  .judogi-layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 780px) {
+    .judogi-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .judogi-diagram-box {
+    background: linear-gradient(180deg, #eff6ff 0%, #fefce8 100%);
+    border: 3px solid #bae6fd;
+    border-radius: 22px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .hotspot {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .hotspot:hover circle {
+    fill: #f5b727;
+    r: 12;
+  }
+
+  .hotspot.active circle {
+    fill: #e63946;
+    stroke: #fff;
+    stroke-width: 2.5;
+  }
+
+  .judogi-detail-card {
+    background: #f8fafc;
+    border: 3px solid var(--navy);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .audio-btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .btn-speak {
+    background: var(--blue-belt);
+    color: #fff;
+    border: 2px solid var(--navy);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-speak.slow {
+    background: var(--green);
+  }
+
+  .btn-speak:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--navy);
+  }
+
+  .parts-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .part-chip {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--navy);
+    cursor: pointer;
+  }
+
+  .part-chip.active {
+    background: var(--navy);
+    color: var(--gold);
+    border-color: var(--navy);
+  }
+
+  /* === CERIMONIAL & ETIQUETA MODULE === */
+  .sub-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .sub-pill {
+    background: #f1f5f9;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9rem;
+    color: var(--navy);
+    cursor: pointer;
+  }
+
+  .sub-pill.active {
+    background: var(--gold);
+    border-color: var(--navy);
+    box-shadow: 0 3px 0 var(--navy);
+  }
+
+  .ceremony-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 12px;
+  }
+
+  .ceremony-card {
+    background: #f8fafc;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ceremony-step {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 0.75rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Sortable Fila Mini-Game */
+  .fila-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .fila-slot {
+    background: #fffbeb;
+    border: 2.5px dashed var(--gold-dark);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    min-height: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    color: var(--navy);
+    font-size: 0.85rem;
+  }
+
+  .fila-slot.filled {
+    background: #dcfce7;
+    border-style: solid;
+    border-color: var(--green);
+  }
+
+  /* === CONTAGEM JAPONESA & UCHIKOMI === */
+  .uchikomi-arena {
+    background: linear-gradient(180deg, #e0f2fe 0%, #d9eab3 100%);
+    border: 3px solid var(--navy);
+    border-radius: 24px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .count-display {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.6rem;
+    color: var(--navy);
+    margin: 6px 0;
+  }
+
+  .count-romaji {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.6rem;
+    color: var(--red);
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .numbers-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .num-card {
+    background: #fff;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+
+  .num-card:hover {
+    border-color: var(--blue-belt);
+    transform: translateY(-2px);
+  }
+
+  .num-card.highlight {
+    background: #fef3c7;
+    border-color: var(--gold-dark);
+    box-shadow: 0 3px 0 var(--gold-dark);
   }
 
   /* Diploma / Results Screen */
@@ -622,9 +899,8 @@
     background: linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);
     border: 6px double var(--navy);
     border-radius: 24px;
-    padding: 28px 24px;
+    padding: 26px 22px;
     text-align: center;
-    position: relative;
     box-shadow: inset 0 0 0 4px #fde68a;
   }
 
@@ -638,21 +914,14 @@
   }
 
   .diploma-title {
-    font-size: 2rem;
+    font-size: 1.9rem;
     color: var(--navy);
     margin-bottom: 6px;
   }
 
-  .diploma-sub {
-    font-size: 0.95rem;
-    color: var(--muted);
-    font-weight: 800;
-    margin-bottom: 14px;
-  }
-
   .diploma-name {
     font-family: 'Fredoka', sans-serif;
-    font-size: 2.1rem;
+    font-size: 2rem;
     color: var(--blue-belt);
     border-bottom: 3px dashed var(--navy);
     display: inline-block;
@@ -668,15 +937,6 @@
     margin-bottom: 14px;
     font-weight: 900;
     color: var(--navy);
-  }
-
-  .diploma-body {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #334155;
-    max-width: 620px;
-    margin: 0 auto 18px;
-    line-height: 1.45;
   }
 
   .score-summary {
@@ -756,7 +1016,6 @@
     font-weight: 900;
     font-size: 0.65rem;
     color: var(--navy);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   }
 
   .result-actions {
@@ -778,10 +1037,6 @@
     font-size: 1rem;
     cursor: pointer;
     box-shadow: 0 4px 0 var(--navy);
-  }
-
-  .btn-secondary:hover {
-    background: #f1f5f9;
   }
 
   /* Ranking Section */
@@ -819,7 +1074,6 @@
     color: var(--navy);
   }
 
-  /* Confetti Canvas */
   #confetti-canvas {
     position: fixed;
     top: 0;
@@ -830,24 +1084,11 @@
     z-index: 999;
   }
 
-  /* Print Styles for Diploma */
   @media print {
-    body {
-      background: #fff !important;
-      padding: 0;
-    }
-    .topbar, .result-actions, .sync-badge, #screen-start, #screen-quiz, #screen-ranking {
-      display: none !important;
-    }
-    .card {
-      box-shadow: none !important;
-      border: none !important;
-      padding: 0 !important;
-    }
-    .diploma {
-      border: 8px double #14284b !important;
-      page-break-inside: avoid;
-    }
+    body { background: #fff !important; padding: 0; }
+    .topbar, .nav-tabs, .result-actions, .sync-badge, #screen-start, #screen-quiz, #screen-ranking, #screen-judogi, #screen-cerimonial, #screen-contagem { display: none !important; }
+    .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    .diploma { border: 8px double #14284b !important; }
   }
 </style>
 </head>
@@ -862,7 +1103,7 @@
       <div class="brand-badge">🥋</div>
       <div>
         <div class="brand-title font-display">Desafio Judô Maya</div>
-        <div class="brand-sub">Coleção Kodokan • Placar Online da Academia</div>
+        <div class="brand-sub">Coleção Kodokan • Tatame Interativo & Placar Online</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -871,15 +1112,24 @@
     </div>
   </header>
 
-  <!-- SCREEN 1: START -->
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs" aria-label="Atividades do Judô Maya">
+    <button type="button" class="tab-btn active" id="tab-quiz" onclick="openMainTab('quiz')">📚 Quiz Kodokan</button>
+    <button type="button" class="tab-btn" id="tab-judogi" onclick="openMainTab('judogi')">👘 Partes do Judogi</button>
+    <button type="button" class="tab-btn" id="tab-cerimonial" onclick="openMainTab('cerimonial')">🙇 Cerimonial & Etiqueta</button>
+    <button type="button" class="tab-btn" id="tab-contagem" onclick="openMainTab('contagem')">🔢 Contagem & Uchikomi</button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- TAB 1: QUIZ KODOKAN (START + QUIZ + RESULT)               -->
+  <!-- ========================================================= -->
   <main id="screen-start" class="card">
     <div class="hero-grid">
-      <!-- Sensei & Leo Mascot -->
       <div class="sensei-stage">
         <div class="speech-bubble" id="mascot-speech">
-          Olá, pequeno judoca! Digite seu nome, escolha sua faixa e o volume da aventura!
+          Olá, pequeno judoca! Escolha sua faixa, o volume ou explore as abas de Judogi, Cerimonial e Contagem!
         </div>
-        <svg viewBox="0 0 240 220" width="210" height="195" aria-label="Mestre Jigoro Kano e Léo">
+        <svg viewBox="0 0 240 220" width="205" height="190" aria-label="Mestre Jigoro Kano e Léo">
           <rect x="15" y="15" width="210" height="190" rx="18" fill="#fffbeb" stroke="#cbd5e1" stroke-width="2"/>
           <rect x="15" y="165" width="210" height="40" rx="8" fill="#d9eab3"/>
           <rect x="165" y="30" width="38" height="65" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
@@ -914,7 +1164,6 @@
         </svg>
       </div>
 
-      <!-- Setup Form -->
       <div class="form-section">
         <div>
           <label class="label-title" for="player-name">1. Nome do Pequeno Judoca</label>
@@ -922,12 +1171,12 @@
         </div>
 
         <div>
-          <div class="label-title">2. Sua Faixa e Ponteira (CBJ)</div>
+          <div class="label-title">2. Sua Faixa e Ponteira (12 Graduações)</div>
           <div class="belt-grid" id="belt-selector"></div>
         </div>
 
         <div>
-          <div class="label-title">3. Escolha o Volume da Coleção</div>
+          <div class="label-title">3. Escolha o Volume ou Desafio</div>
           <div class="volume-grid" id="volume-selector"></div>
         </div>
 
@@ -980,7 +1229,7 @@
     <div class="diploma">
       <div class="diploma-academy">Judô Maya • Coleção Kodokan</div>
       <h1 class="diploma-title font-display">Diploma de Honra do Tatame</h1>
-      <div class="diploma-sub">Conferido com orgulho ao pequeno judoca:</div>
+      <div style="font-size:0.95rem; color:var(--muted); font-weight:800; margin-bottom:12px;">Conferido com orgulho ao pequeno judoca:</div>
 
       <div class="diploma-name" id="res-name">Nome do Aluno</div>
 
@@ -989,8 +1238,8 @@
         <span id="res-belt-label">Faixa Branca</span>
       </div>
 
-      <p class="diploma-body" id="res-message">
-        Por demonstrar inteligência, suavidade, equilíbrio e respeito nos ensinamentos do Mestre Jigoro Kano!
+      <p style="font-size:1rem; font-weight:700; color:#334155; max-width:620px; margin:0 auto 18px;" id="res-message">
+        Concluiu o desafio com honra!
       </p>
 
       <div class="score-summary">
@@ -1028,11 +1277,228 @@
     <div class="result-actions">
       <button class="btn-secondary" onclick="window.print()">🖨️ Imprimir Diploma</button>
       <button class="btn-secondary" onclick="showRanking()">🏆 Ver Placar Online</button>
-      <button class="btn-start" style="flex:1.4;" onclick="resetToStart()">🔄 Jogar Outro Volume</button>
+      <button class="btn-start" style="flex:1.4;" onclick="resetToStart()">🔄 Jogar Outro Desafio</button>
     </div>
   </section>
 
-  <!-- SCREEN 4: RANKING -->
+  <!-- ========================================================= -->
+  <!-- TAB 2: PARTES DO JUDOGI (ILUSTRAÇÃO + ÁUDIO + QUIZ)       -->
+  <!-- ========================================================= -->
+  <section id="screen-judogi" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <div>
+        <h2 class="font-display" style="color:var(--navy); font-size:1.5rem;">👘 Conheça o Seu Judogi</h2>
+        <p style="font-size:0.86rem; color:var(--muted); font-weight:700;">Toque nos números do desenho ou nos nomes abaixo para ver e ouvir a pronúncia em japonês!</p>
+      </div>
+      <div class="sub-pills" style="margin-bottom:0;">
+        <button type="button" class="sub-pill active" id="btn-judogi-explore" onclick="switchJudogiMode('explore')">🔍 Explorar & Ouvir</button>
+        <button type="button" class="sub-pill" id="btn-judogi-quiz" onclick="switchJudogiMode('quiz')">🎯 Desafio do Judogi</button>
+      </div>
+    </div>
+
+    <!-- Explore Mode -->
+    <div id="judogi-explore-view" class="judogi-layout">
+      <div class="judogi-diagram-box">
+        <svg viewBox="0 0 260 360" width="245" height="340" aria-label="Diagrama do Judogi">
+          <!-- Zori (Chinelo) -->
+          <g class="hotspot" onclick="selectJudogiPart('zori')">
+            <rect x="18" y="305" width="22" height="42" rx="10" fill="#fde68a" stroke="#14284b" stroke-width="2"/>
+            <path d="M22 320 Q29 312 36 320" stroke="#e63946" stroke-width="3" fill="none"/>
+            <rect x="46" y="305" width="22" height="42" rx="10" fill="#fde68a" stroke="#14284b" stroke-width="2"/>
+            <path d="M50 320 Q57 312 64 320" stroke="#e63946" stroke-width="3" fill="none"/>
+            <text x="43" y="357" text-anchor="middle" font-size="10" font-weight="900" fill="#14284b">ZORI</text>
+          </g>
+
+          <!-- Shitabaki / Zubon (Calça) -->
+          <path d="M92 175 L168 175 L178 320 L144 320 L130 225 L116 320 L82 320 Z" fill="#ffffff" stroke="#14284b" stroke-width="2.5"/>
+          <!-- Hizaate (Reforço do joelho) -->
+          <rect x="87" y="238" width="26" height="34" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <rect x="147" y="238" width="26" height="34" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+          <!-- Uwagi (Casaco) -->
+          <path d="M72 45 L188 45 L235 105 L212 128 L176 92 L176 195 L84 195 L84 92 L48 128 L25 105 Z" fill="#ffffff" stroke="#14284b" stroke-width="2.5"/>
+          <!-- Yoko (Abertura lateral) -->
+          <line x1="84" y1="168" x2="84" y2="195" stroke="#e63946" stroke-width="3.5"/>
+          <line x1="176" y1="168" x2="176" y2="195" stroke="#e63946" stroke-width="3.5"/>
+          <!-- Sashi-ita (Reforço barra) -->
+          <rect x="86" y="176" width="88" height="17" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+          <!-- Eri (Gola) & Shinita -->
+          <path d="M108 45 L130 128 L152 45" fill="none" stroke="#14284b" stroke-width="7"/>
+          <path d="M108 45 L130 128 L152 45" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+
+          <!-- Zekken (Identificação costas - mini selo no peito/ombro para referência) -->
+          <rect x="145" y="74" width="24" height="18" rx="2" fill="#eff6ff" stroke="#1d63b8" stroke-width="1.5"/>
+          <text x="157" y="86" text-anchor="middle" font-size="7" font-weight="900" fill="#1d63b8">MAYA</text>
+
+          <!-- Obi (Faixa) -->
+          <rect x="82" y="132" width="96" height="14" rx="3" fill="#1d63b8" stroke="#14284b" stroke-width="2"/>
+          <path d="M122 146 L112 174 M138 146 L148 174" stroke="#1d63b8" stroke-width="6" stroke-linecap="round"/>
+
+          <!-- Hotspots numerados -->
+          <g class="hotspot" id="hs-eri" onclick="selectJudogiPart('eri')">
+            <circle cx="122" cy="76" r="10" fill="#14284b"/><text x="122" y="80" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">1</text>
+          </g>
+          <g class="hotspot" id="hs-sode" onclick="selectJudogiPart('sode')">
+            <circle cx="58" cy="88" r="10" fill="#14284b"/><text x="58" y="92" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">2</text>
+          </g>
+          <g class="hotspot" id="hs-sode-guchi" onclick="selectJudogiPart('sode-guchi')">
+            <circle cx="34" cy="116" r="10" fill="#14284b"/><text x="34" y="120" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">3</text>
+          </g>
+          <g class="hotspot" id="hs-obi" onclick="selectJudogiPart('obi')">
+            <circle cx="130" cy="139" r="10" fill="#14284b"/><text x="130" y="143" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">4</text>
+          </g>
+          <g class="hotspot" id="hs-shita" onclick="selectJudogiPart('shita')">
+            <circle cx="105" cy="183" r="10" fill="#14284b"/><text x="105" y="187" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">5</text>
+          </g>
+          <g class="hotspot" id="hs-yoko" onclick="selectJudogiPart('yoko')">
+            <circle cx="178" cy="176" r="10" fill="#14284b"/><text x="178" y="180" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">6</text>
+          </g>
+          <g class="hotspot" id="hs-hizaate" onclick="selectJudogiPart('hizaate')">
+            <circle cx="100" cy="255" r="10" fill="#14284b"/><text x="100" y="259" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">7</text>
+          </g>
+          <g class="hotspot" id="hs-suso-guchi" onclick="selectJudogiPart('suso-guchi')">
+            <circle cx="160" cy="316" r="10" fill="#14284b"/><text x="160" y="320" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">8</text>
+          </g>
+        </svg>
+        <div style="font-size:0.75rem; font-weight:800; color:var(--muted); margin-top:4px;">Clique nos números ou na lista ao lado</div>
+      </div>
+
+      <div>
+        <div class="judogi-detail-card" id="judogi-detail-card">
+          <span class="vol-tag" id="jd-group">Conjunto Principal</span>
+          <h3 class="font-display" style="font-size:1.45rem; color:var(--navy); margin-bottom:4px;" id="jd-title">Uwagi (ou Wagi)</h3>
+          <div style="font-size:0.88rem; font-weight:800; color:var(--blue-belt); margin-bottom:8px;" id="jd-pron">Pronúncia: U-wa-gui</div>
+          <p style="font-size:0.98rem; font-weight:700; color:#334155; line-height:1.45;" id="jd-desc">
+            Casaco reforçado da parte superior do uniforme de Judô.
+          </p>
+          <div class="audio-btn-group">
+            <button type="button" class="btn-speak" onclick="speakCurrentJudogi(1.0)">🔊 Ouvir Sensei (Normal)</button>
+            <button type="button" class="btn-speak slow" onclick="speakCurrentJudogi(0.62)">🐢 Ouvir Bem Devagar</button>
+          </div>
+        </div>
+
+        <div class="label-title">Todas as 14 Partes & Itens do Judogi:</div>
+        <div class="parts-chips" id="judogi-chips-list"></div>
+      </div>
+    </div>
+
+    <!-- Quiz Mode for Judogi -->
+    <div id="judogi-quiz-view" class="hidden">
+      <div style="background:#eff6ff; border:2.5px solid var(--blue-belt); border-radius:20px; padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="vol-tag">Quiz do Judogi</span>
+          <span class="stat-chip" id="jq-score">⭐ Acertos: 0</span>
+        </div>
+        <h3 class="font-display" style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;" id="jq-question">Pergunta sobre o Judogi</h3>
+        <div class="options-list" id="jq-options"></div>
+        <div id="jq-feedback" style="margin-top:12px; font-weight:800; color:var(--navy);"></div>
+        <button type="button" class="btn-next hidden" id="jq-next-btn" style="margin-top:10px;" onclick="nextJudogiQuestion()">Próxima Pergunta ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB 3: CERIMONIAL & ETIQUETA (3 MÓDULOS + MINI-JOGOS)     -->
+  <!-- ========================================================= -->
+  <section id="screen-cerimonial" class="card hidden">
+    <h2 class="font-display" style="color:var(--navy); font-size:1.5rem; margin-bottom:4px;">🙇 Cerimonial & Etiqueta do Dojô</h2>
+    <p style="font-size:0.86rem; color:var(--muted); font-weight:700; margin-bottom:14px;">
+      Aprenda o passo a passo da aula com áudio do Sensei e brinque nos mini-jogos de ordem e saudação!
+    </p>
+
+    <div class="sub-pills">
+      <button type="button" class="sub-pill active" id="pill-mod1" onclick="setCeremonyTab('mod1')">1️⃣ Abertura do Treino</button>
+      <button type="button" class="sub-pill" id="pill-mod2" onclick="setCeremonyTab('mod2')">2️⃣ Durante a Luta</button>
+      <button type="button" class="sub-pill" id="pill-mod3" onclick="setCeremonyTab('mod3')">3️⃣ Encerramento</button>
+      <button type="button" class="sub-pill" id="pill-fila" onclick="setCeremonyTab('fila')">🧩 Jogo: Monte a Fila</button>
+      <button type="button" class="sub-pill" id="pill-fala" onclick="setCeremonyTab('fala')">💬 Jogo: O que eu digo agora?</button>
+    </div>
+
+    <!-- Cards Container for Modules 1, 2, 3 -->
+    <div id="ceremony-cards-container" class="ceremony-grid"></div>
+
+    <!-- Mini-Game 1: Monte a Fila -->
+    <div id="game-monte-fila" class="hidden">
+      <div style="background:#fefce8; border:2.5px solid var(--gold-dark); border-radius:20px; padding:18px;">
+        <h3 class="font-display" style="color:var(--navy); font-size:1.25rem; margin-bottom:6px;">🧩 Mini-Jogo: Monte a Fila na Ordem Certa!</h3>
+        <p style="font-size:0.88rem; font-weight:700; color:#334155; margin-bottom:10px;">
+          Clique nos comandos embaralhados abaixo na ordem exata do início da aula para o pequeno judoca entrar no tatame!
+        </p>
+        <div class="fila-slots" id="fila-slots"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px;" id="fila-pool"></div>
+        <div id="fila-status" style="text-align:center; font-weight:900; color:var(--navy); margin-top:12px; font-size:1rem;"></div>
+        <div style="text-align:center; margin-top:10px;">
+          <button type="button" class="btn-secondary" style="max-width:220px;" onclick="initFilaGame()">🔄 Embaralhar Novamente</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini-Game 2: O que eu digo agora? -->
+    <div id="game-oque-digo" class="hidden">
+      <div style="background:#f0f9ff; border:2.5px solid var(--blue-belt); border-radius:20px; padding:18px; text-align:center;">
+        <h3 class="font-display" style="color:var(--navy); font-size:1.25rem; margin-bottom:6px;">💬 Mini-Jogo: O que eu digo agora?</h3>
+        <div id="fala-scene-art" style="max-width:220px; margin:10px auto;"></div>
+        <p style="font-size:1.05rem; font-weight:800; color:var(--navy); margin-bottom:14px;" id="fala-prompt">Cenário aqui</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;" id="fala-options"></div>
+        <div id="fala-feedback" style="margin-top:14px; font-weight:900; font-size:0.95rem;"></div>
+        <button type="button" class="btn-next hidden" id="fala-next-btn" style="margin:12px auto 0;" onclick="nextFalaScenario()">Próxima Cena ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB 4: CONTAGEM EM JAPONÊS & MINI-JOGO UCHIKOMI           -->
+  <!-- ========================================================= -->
+  <section id="screen-contagem" class="card hidden">
+    <h2 class="font-display" style="color:var(--navy); font-size:1.5rem; margin-bottom:4px;">🔢 Contagem em Japonês & Uchikomi</h2>
+    <p style="font-size:0.86rem; color:var(--muted); font-weight:700; margin-bottom:14px;">
+      Toque no botão <strong>Aplicar Golpe</strong> (ou aperte <strong>Espaço</strong>) para treinar Uchikomi contando até 10 em japonês!
+    </p>
+
+    <div class="sub-pills">
+      <button type="button" class="sub-pill active" id="mode-corrida" onclick="setCountMode('corrida')">🏃 Contagem Corrida (Uchikomi / Aquecimento)</button>
+      <button type="button" class="sub-pill" id="mode-osaekomi" onclick="setCountMode('osaekomi')">⏱️ Imobilização (Osaekomi: Yon e Nana)</button>
+    </div>
+
+    <!-- Uchikomi Interactive Arena -->
+    <div class="uchikomi-arena">
+      <div style="font-size:0.82rem; font-weight:900; color:var(--navy); text-transform:uppercase;" id="count-mode-note">
+        Modo Aquecimento / Uchikomi: usa Shi (4) e Shichi (7)
+      </div>
+
+      <svg id="uchikomi-svg" viewBox="0 0 240 130" width="230" height="125" style="margin:8px auto; display:block;">
+        <rect x="10" y="95" width="220" height="25" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+        <!-- Uke (Parceiro) -->
+        <g id="uke-fig" transform="translate(135, 28)">
+          <circle cx="24" cy="18" r="13" fill="#fde68a" stroke="#14284b" stroke-width="2"/>
+          <rect x="10" y="31" width="28" height="36" rx="5" fill="#e2e8f0" stroke="#14284b" stroke-width="2"/>
+          <rect x="10" y="48" width="28" height="6" fill="#14284b"/>
+        </g>
+        <!-- Tori (Judoca aplicando entrada) -->
+        <g id="tori-fig" transform="translate(65, 28)">
+          <circle cx="24" cy="18" r="13" fill="#eab38f" stroke="#14284b" stroke-width="2"/>
+          <rect x="10" y="31" width="28" height="36" rx="5" fill="#ffffff" stroke="#14284b" stroke-width="2"/>
+          <rect x="10" y="48" width="28" height="6" fill="#1d63b8"/>
+        </g>
+      </svg>
+
+      <div class="count-display" id="uchikomi-num">0 / 10</div>
+      <div class="count-romaji" id="uchikomi-word">Pronto? Hajime!</div>
+
+      <div style="max-width:340px; margin:14px auto 0; display:flex; gap:10px;">
+        <button type="button" class="btn-start" onclick="triggerUchikomi()">🥋 Aplicar Entrada! (+1)</button>
+        <button type="button" class="btn-secondary" style="min-width:90px; flex:0;" onclick="resetUchikomi()">🔄 Zerar</button>
+      </div>
+    </div>
+
+    <div class="label-title">Tabela Interativa de 1 a 10 (Toque no número para ouvir):</div>
+    <div class="numbers-grid" id="numbers-grid"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 4: RANKING ONLINE                                  -->
+  <!-- ========================================================= -->
   <section id="screen-ranking" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
@@ -1053,13 +1519,20 @@
   // === URL DA PLANILHA GOOGLE (APPS SCRIPT) ===
   const GOOGLE_SHEETS_API = "https://script.google.com/macros/s/AKfycbxhTbR_Q6wqOU2PicHbmjHg_JoaiQftyQH7OT4E9CvjtfKokKfcKFCZdFixMvDN5w-b/exec";
 
-  // === 1. GRADUAÇÕES INFANTIS COM PONTEIRAS (CBJ) ===
+  // === 1. AS 12 GRADUAÇÕES NA ORDEM EXATA ===
   const BELTS = [
     { id: 'branca', name: 'Branca', base: '#ffffff', tip: '#ffffff' },
-    { id: 'branca-cinza', name: 'Branca Ponteira Cinza', base: '#ffffff', tip: '#7c858e' },
+    { id: 'branca-cinza', name: 'Branca ponteira cinza', base: '#ffffff', tip: '#7c858e' },
     { id: 'cinza', name: 'Cinza', base: '#7c858e', tip: '#7c858e' },
-    { id: 'cinza-azul', name: 'Cinza Ponteira Azul', base: '#7c858e', tip: '#1d63b8' },
-    { id: 'azul', name: 'Azul', base: '#1d63b8', tip: '#1d63b8' }
+    { id: 'cinza-azul', name: 'Cinza ponteira azul', base: '#7c858e', tip: '#1d63b8' },
+    { id: 'azul', name: 'Azul', base: '#1d63b8', tip: '#1d63b8' },
+    { id: 'azul-amarela', name: 'Azul ponteira amarela', base: '#1d63b8', tip: '#facc15' },
+    { id: 'amarela', name: 'Amarela', base: '#facc15', tip: '#facc15' },
+    { id: 'amarela-laranja', name: 'Amarela ponteira laranja', base: '#facc15', tip: '#f97316' },
+    { id: 'laranja', name: 'Laranja', base: '#f97316', tip: '#f97316' },
+    { id: 'verde', name: 'Verde', base: '#16a34a', tip: '#16a34a' },
+    { id: 'roxa', name: 'Roxa', base: '#7e22ce', tip: '#7e22ce' },
+    { id: 'marrom', name: 'Marrom', base: '#78350f', tip: '#78350f' }
   ];
 
   // === 2. VOLUMES DA COLEÇÃO ===
@@ -1088,7 +1561,7 @@
 
   // === 4. BANCO DE PERGUNTAS DOS 5 VOLUMES ===
   const QUESTIONS = [
-    // VOLUME 1 (6 perguntas)
+    // VOLUME 1
     {
       vol: 'v1', volName: 'Volume 1 • A Verdadeira Força', art: ARTS.eishoji,
       q: 'Em 1882, no templo budista de Eishoji, o que Jigoro Kano retirou das lutas antigas para criar o Judô?',
@@ -1132,7 +1605,7 @@
       exp: 'Fora do dojô, nunca testamos golpes em quem não treina. O judô só se justifica em perigo físico imediato!'
     },
 
-    // VOLUME 2 (6 perguntas)
+    // VOLUME 2
     {
       vol: 'v2', volName: 'Volume 2 • Judô sem Força Bruta', art: ARTS.randori,
       q: 'Qual é a diferença entre a postura natural (Shizentai) e a defensiva (Jigotai)?',
@@ -1176,7 +1649,7 @@
       exp: 'Para manter todos seguros treinando juntos, golpes contundentes são proibidos no treino livre!'
     },
 
-    // VOLUME 3 (6 perguntas)
+    // VOLUME 3
     {
       vol: 'v3', volName: 'Volume 3 • O Segredo da Leveza', art: ARTS.randori,
       q: 'O que é o "Randori" no Judô?',
@@ -1220,7 +1693,7 @@
       exp: 'No randori cuidamos sempre do amigo: ajudamos a levantar e agradecemos com respeito!'
     },
 
-    // VOLUME 4 (6 perguntas)
+    // VOLUME 4
     {
       vol: 'v4', volName: 'Volume 4 • A Coreografia do Kata', art: ARTS.kata,
       q: 'O que significa a palavra "Kata" no Judô?',
@@ -1264,7 +1737,7 @@
       exp: 'Todo Kata começa com respeito e reverência ao Joseki (Shomen), o lugar de honra do dojô!'
     },
 
-    // VOLUME 5 (6 perguntas)
+    // VOLUME 5
     {
       vol: 'v5', volName: 'Volume 5 • Judô Para a Vida Toda', art: ARTS.randori,
       q: 'Qual é o nome da ginástica criada por Jigoro Kano para praticar mesmo em casa, nos dias sem treino no dojô?',
@@ -1309,6 +1782,63 @@
     }
   ];
 
+  // === 5. DADOS DAS PARTES DO JUDOGI ===
+  const JUDOGI_PARTS = [
+    { id: 'uwagi', group: 'Conjunto Principal', name: 'Uwagi (ou Wagi)', speak: 'Uwagi', pron: 'U-wa-gui', desc: 'Casaco reforçado da parte superior do uniforme de Judô.' },
+    { id: 'shitabaki', group: 'Conjunto Principal', name: 'Shitabaki (ou Zubon)', speak: 'Shitabaki. Zubon', pron: 'Chi-ta-ba-ki / Zu-bon', desc: 'Calça resistente do uniforme usada nos treinos e lutas.' },
+    { id: 'obi', group: 'Conjunto Principal', name: 'Obi', speak: 'Obi', pron: 'Ô-bi', desc: 'Faixa que fecha o casaco e mostra a graduação conquistada pelo judoca.' },
+    { id: 'eri', group: 'Detalhes do Casaco (Uwagi)', name: 'Eri', speak: 'Eri', pron: 'É-ri', desc: 'Gola ou lapela reforçada do casaco, muito usada para fazer pegadas.' },
+    { id: 'shinita', group: 'Detalhes do Casaco (Uwagi)', name: 'Shinita', speak: 'Shinita', pron: 'Chi-ni-tá', desc: 'Reforço interno costurado por dentro da gola para deixá-la bem firme.' },
+    { id: 'sode', group: 'Detalhes do Casaco (Uwagi)', name: 'Sode', speak: 'Sode', pron: 'Sô-dê', desc: 'Manga do casaco onde seguramos para controlar o movimento do amigo.' },
+    { id: 'sode-guchi', group: 'Detalhes do Casaco (Uwagi)', name: 'Sode-guchi', speak: 'Sode-guchi', pron: 'Sô-dê-gu-tchi', desc: 'Abertura (boca) da manga, na altura do pulso.' },
+    { id: 'shita', group: 'Detalhes do Casaco (Uwagi)', name: 'Shita (ou Suso)', speak: 'Shita. Suso', pron: 'Chi-tá / Su-sô', desc: 'Parte inferior (barra/saia) do casaco que fica abaixo da faixa.' },
+    { id: 'sashi-ita', group: 'Detalhes do Casaco (Uwagi)', name: 'Sashi-ita', speak: 'Sashi-ita', pron: 'Sa-chi-i-tá', desc: 'Reforço costurado na barra inferior do casaco.' },
+    { id: 'yoko', group: 'Detalhes do Casaco (Uwagi)', name: 'Yoko', speak: 'Yoko', pron: 'Iô-kô', desc: 'Aberturas laterais da barra do casaco que dão mais mobilidade às pernas.' },
+    { id: 'hizaate', group: 'Detalhes da Calça (Shitabaki)', name: 'Hizaate', speak: 'Hizaate', pron: 'Ri-za-a-tê', desc: 'Reforço duplo na região dos joelhos para aguentar o atrito no tatame.' },
+    { id: 'suso-guchi', group: 'Detalhes da Calça (Shitabaki)', name: 'Suso-guchi', speak: 'Suso-guchi', pron: 'Su-sô-gu-tchi', desc: 'Abertura (boca) da barra inferior da calça, perto dos tornozelos.' },
+    { id: 'zori', group: 'Itens Complementares', name: 'Zori', speak: 'Zori', pron: 'Zô-ri', desc: 'Chinelo usado fora do tatame para manter os pés limpos antes de entrar.' },
+    { id: 'zekken', group: 'Itens Complementares', name: 'Zekken', speak: 'Zekken', pron: 'Zêk-ken', desc: 'Identificação com nome e academia/país costurada nas costas do casaco em competições.' }
+  ];
+
+  // === 6. DADOS DO CERIMONIAL (3 MÓDULOS) ===
+  const CEREMONY_MOD1 = [
+    { step: '1º Passo', cmd: 'Seiretsu!', speak: 'Seiretsu', pron: 'Sei-rêt-su', mean: '"Alinhar!"', action: 'Corre para formar a fila reta (da faixa mais escura à direita até a branca à esquerda), ombro a ombro, em silêncio.', tip: '👣 Pegadas alinhadas' },
+    { step: '2º Passo', cmd: 'Kiotsuke!', speak: 'Kiotsuke', pron: 'Ki-ôt-su-kê', mean: '"Atenção! Postura de samurai!"', action: 'Fica em pé, calcanhares juntos, mãos coladas na lateral da coxa e olhar firme para frente.', tip: '🧍 Postura reta' },
+    { step: '3º Passo', cmd: 'Seiza!', speak: 'Seiza', pron: 'Sei-zá', mean: '"Sentar de joelhos!"', action: 'Abaixa a perna esquerda primeiro, depois a direita, e senta sobre os calcanhares com coluna reta e mãos nas coxas.', tip: '🦵 Esquerda primeiro' },
+    { step: '4º Passo', cmd: 'Mokusō!', speak: 'Mokusō', pron: 'Mô-ku-sô', mean: '"Hora de acalmar a mente!"', action: 'Fecha os olhos, respira fundo pelo nariz e deixa os pensamentos quietinhos.', tip: '😌 Respiração calma' },
+    { step: '5º Passo', cmd: 'Mokusō Yame!', speak: 'Mokusō Yame', pron: 'Mô-ku-sô Ia-mê', mean: '"Pode abrir os olhos!"', action: 'Abre os olhos devagar e volta a olhar para frente com atenção.', tip: '👀 Olhar atento' },
+    { step: '6º Passo', cmd: 'Shōmen-ni-rei!', speak: 'Shōmen ni rei', pron: 'Chô-men ni rêi', mean: '"Cumprimento ao Mestre Jigoro Kano / frente do dojô!"', action: 'Desliza as mãos no tatame formando um triângulo e abaixa a cabeça em respeito silencioso.', tip: '🔺 Mãos em triângulo' },
+    { step: '7º Passo', cmd: 'Sensei-ni-rei!', speak: 'Sensei ni rei. Onegai shimasu!', pron: 'Sen-sêi ni rêi', mean: '"Cumprimento ao Professor!"', action: 'Faz a reverência no tatame e fala em voz alta e alegre: "Onegai shimasu!" (Ô-ne-gai chi-más — "Por favor, me ensine!").', tip: '🗣️ "Onegai shimasu!"' },
+    { step: '8º Passo', cmd: 'Otagai-ni-rei!', speak: 'Otagai ni rei. Onegai shimasu!', pron: 'Ô-ta-gai ni rêi', mean: '"Cumprimento entre os amigos!"', action: 'Faz a reverência e diz "Onegai shimasu!" para todos os colegas de treino.', tip: '🤝 Amizade no tatame' },
+    { step: '9º Passo', cmd: 'Kiritsu!', speak: 'Kiritsu', pron: 'Ki-rít-su', mean: '"Levantar!"', action: 'Levanta primeiro a perna direita, depois a esquerda, voltando à posição de Kiotsuke.', tip: '⬆️ Direita primeiro' }
+  ];
+
+  const CEREMONY_MOD2 = [
+    { step: 'Antes de Começar', cmd: 'Rei! ➔ "Onegai shimasu!"', speak: 'Rei. Onegai shimasu!', pron: 'Rêi • Ô-ne-gai chi-más', mean: '"Vamos treinar juntos com segurança e amizade!"', action: 'Antes de fazer golpes (Uchikomi) ou lutinha (Randori), cumprimenta o colega em pé e diz "Onegai shimasu!".', tip: '🤜🤛 Início do treino' },
+    { step: 'Quando Terminar', cmd: 'Rei! ➔ "Arigatō gozaimashita!"', speak: 'Rei. Arigatō gozaimashita!', pron: 'Rêi • A-ri-ga-tô gô-zai-mach-tá', mean: '"Muito obrigado por treinar comigo!"', action: 'Ao terminar a atividade ou luta com o parceiro, faz a reverência e agradece com "Arigatō gozaimashita!".', tip: '🙏 Gratidão ao colega' }
+  ];
+
+  const CEREMONY_MOD3 = [
+    { step: '1º ao 5º Passo', cmd: 'Seiretsu ➔ Kiotsuke ➔ Seiza ➔ Mokusō ➔ Yame', speak: 'Seiretsu. Kiotsuke. Seiza. Mokusō. Mokusō Yame', pron: 'Fila • Atenção • Sentar • Meditar', mean: 'Repetimos a fila do início, agora para lembrar tudo o que aprendemos na aula!', action: 'Alinha em silêncio, senta em Seiza e fecha os olhos no Mokusō pensando nas lições do dia.', tip: '🧠 Lembrar da aula' },
+    { step: '6º Passo', cmd: 'Shōmen-ni-rei!', speak: 'Shōmen ni rei', pron: 'Chô-men ni rêi', mean: 'Reverência silenciosa à frente do dojô', action: 'Agradece em silêncio ao Mestre Jigoro Kano e ao espaço sagrado do dojô.', tip: '🔺 Respeito' },
+    { step: '7º e 8º Passo', cmd: 'Sensei-ni-rei & Otagai-ni-rei!', speak: 'Sensei ni rei. Arigatō gozaimashita!', pron: 'A-ri-ga-tô gô-zai-mach-tá', mean: '"Muito obrigado pelo treino!"', action: 'Faz a reverência ao professor e aos amigos falando bem alto e feliz: "Arigatō gozaimashita!".', tip: '🗣️ "Arigatō gozaimashita!"' },
+    { step: '9º e 10º Passo', cmd: 'Kiritsu & Saída ("Sayōnara!")', speak: 'Kiritsu. Sayōnara! Shitsurei shimasu!', pron: 'Sa-iô-na-rá / Chi-tsu-rêi chi-más', mean: 'Levantar e despedida na borda do tatame', action: 'Levanta (perna direita primeiro). Na borda do tatame, vira para dentro, faz Ritsu-rei e diz "Sayōnara!" (Até logo!) ou "Shitsurei shimasu!" (Com licença!).', tip: '👋 Despedida respeitosa' }
+  ];
+
+  // === 7. DADOS DOS NÚMEROS EM JAPONÊS ===
+  const JP_NUMBERS = [
+    { n: 1, kanji: '一', corrida: 'Ichi', osaekomi: 'Ichi', pron: 'I-tchi' },
+    { n: 2, kanji: '二', corrida: 'Ni', osaekomi: 'Ni', pron: 'Ni' },
+    { n: 3, kanji: '三', corrida: 'San', osaekomi: 'San', pron: 'San' },
+    { n: 4, kanji: '四', corrida: 'Shi', osaekomi: 'Yon', pron: 'Chi / Ion' },
+    { n: 5, kanji: '五', corrida: 'Go', osaekomi: 'Go', pron: 'Gô' },
+    { n: 6, kanji: '六', corrida: 'Roku', osaekomi: 'Roku', pron: 'Rô-ku' },
+    { n: 7, kanji: '七', corrida: 'Shichi', osaekomi: 'Nana', pron: 'Chi-tchi / Na-na' },
+    { n: 8, kanji: '八', corrida: 'Hachi', osaekomi: 'Hachi', pron: 'Ra-tchi' },
+    { n: 9, kanji: '九', corrida: 'Kyū', osaekomi: 'Kyū', pron: 'Kiú' },
+    { n: 10, kanji: '十', corrida: 'Jū', osaekomi: 'Jū', pron: 'Diú' }
+  ];
+
   // === STATE ===
   let selectedBelt = BELTS[0];
   let selectedVolume = VOLUMES[0];
@@ -1320,7 +1850,43 @@
   let soundEnabled = true;
   let previousScreen = 'screen-start';
 
-  // === AUDIO (Web Audio API Synth) ===
+  // Judogi state
+  let currentJudogiPart = JUDOGI_PARTS[0];
+  let jqIndex = 0;
+  let jqScore = 0;
+
+  // Cerimonial Fila Game state
+  const FILA_TARGET = ['Seiretsu!', 'Kiotsuke!', 'Seiza!', 'Mokusō!', 'Rei!', 'Kiritsu!'];
+  let filaProgress = [];
+
+  // Fala Game state
+  const FALA_SCENARIOS = [
+    {
+      prompt: 'Você e seu amigo acabaram de ficar frente a frente no tatame e vão COMEÇAR o treino de golpes (Uchikomi). O que vocês dizem ao fazer Rei?',
+      art: ARTS.randori,
+      correct: 'Onegai shimasu! ("Por favor, treine comigo!")',
+      wrong: 'Arigatō gozaimashita! ("Muito obrigado pelo treino!")'
+    },
+    {
+      prompt: 'O treino acabou e vocês suaram bastante praticando quedas com segurança. Ao cumprimentar o Sensei e os amigos no encerramento, o que vocês dizem?',
+      art: ARTS.seiza,
+      correct: 'Arigatō gozaimashita! ("Muito obrigado pelo treino!")',
+      wrong: 'Onegai shimasu! ("Por favor, me ensine!")'
+    },
+    {
+      prompt: 'Na saída do tatame, você vira para dentro do dojô e faz um cumprimento em pé (Ritsu-rei). Qual despedida educada você fala?',
+      art: ARTS.eishoji,
+      correct: 'Sayōnara! / Shitsurei shimasu! ("Até logo / Com licença!")',
+      wrong: 'Mokusō Yame! ("Pode abrir os olhos!")'
+    }
+  ];
+  let falaIdx = 0;
+
+  // Uchikomi state
+  let countMode = 'corrida';
+  let uchikomiCount = 0;
+
+  // === AUDIO & SPEECH SYNTHESIS ===
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   function playTone(freq, type, duration, delay = 0) {
     if (!soundEnabled) return;
@@ -1352,13 +1918,55 @@
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.28, i * 0.12));
   }
 
+  function speakJapanese(text, rate = 0.95) {
+    if (!soundEnabled) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = rate;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
   function toggleSound() {
     soundEnabled = !soundEnabled;
     document.getElementById('btn-sound').textContent = soundEnabled ? '🔊 Som' : '🔇 Mudo';
   }
 
+  // === NAVIGATION ===
+  function hideAllScreens() {
+    ['screen-start', 'screen-quiz', 'screen-result', 'screen-ranking', 'screen-judogi', 'screen-cerimonial', 'screen-contagem'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    ['tab-quiz', 'tab-judogi', 'tab-cerimonial', 'tab-contagem'].forEach(id => {
+      document.getElementById(id).classList.remove('active');
+    });
+  }
+
+  function openMainTab(tab) {
+    hideAllScreens();
+    if (tab === 'quiz') {
+      document.getElementById('tab-quiz').classList.add('active');
+      document.getElementById('screen-start').classList.remove('hidden');
+    } else if (tab === 'judogi') {
+      document.getElementById('tab-judogi').classList.add('active');
+      document.getElementById('screen-judogi').classList.remove('hidden');
+      renderJudogiChips();
+    } else if (tab === 'cerimonial') {
+      document.getElementById('tab-cerimonial').classList.add('active');
+      document.getElementById('screen-cerimonial').classList.remove('hidden');
+      setCeremonyTab('mod1');
+    } else if (tab === 'contagem') {
+      document.getElementById('tab-contagem').classList.add('active');
+      document.getElementById('screen-contagem').classList.remove('hidden');
+      renderNumbersGrid();
+    }
+  }
+
   // === RENDER HELPERS ===
-  function renderBeltGraphic(belt, width = 86, height = 16) {
+  function renderBeltGraphic(belt, width = 82, height = 15) {
     return `
       <span class="belt-graphic" style="width:${width}px; height:${height}px; background:${belt.base};">
         <span class="belt-ponteira" style="background:${belt.tip}; width:${Math.round(width * 0.28)}px;"></span>
@@ -1370,7 +1978,7 @@
     const beltContainer = document.getElementById('belt-selector');
     beltContainer.innerHTML = BELTS.map(b => `
       <button type="button" class="belt-option ${b.id === selectedBelt.id ? 'selected' : ''}" onclick="selectBelt('${b.id}')">
-        ${renderBeltGraphic(b, 84, 15)}
+        ${renderBeltGraphic(b, 80, 14)}
         <span class="belt-label">${b.name}</span>
       </button>
     `).join('');
@@ -1408,7 +2016,7 @@
     document.getElementById(id).classList.remove('hidden');
   }
 
-  // === GAME FLOW ===
+  // === QUIZ FLOW ===
   function startQuiz() {
     const rawName = document.getElementById('player-name').value.trim();
     if (!rawName) {
@@ -1551,10 +2159,303 @@
   }
 
   function resetToStart() {
-    switchScreen('screen-start');
+    openMainTab('quiz');
   }
 
-  // === GOOGLE SHEETS + LOCAL FALLBACK ===
+  // === JUDOGI MODULE LOGIC ===
+  function renderJudogiChips() {
+    const container = document.getElementById('judogi-chips-list');
+    container.innerHTML = JUDOGI_PARTS.map(p => `
+      <button type="button" class="part-chip ${p.id === currentJudogiPart.id ? 'active' : ''}" onclick="selectJudogiPart('${p.id}')">
+        ${p.name}
+      </button>
+    `).join('');
+  }
+
+  function selectJudogiPart(id) {
+    const found = JUDOGI_PARTS.find(p => p.id === id);
+    if (!found) return;
+    currentJudogiPart = found;
+    document.getElementById('jd-group').textContent = found.group;
+    document.getElementById('jd-title').textContent = found.name;
+    document.getElementById('jd-pron').textContent = `Pronúncia: ${found.pron}`;
+    document.getElementById('jd-desc').textContent = found.desc;
+
+    document.querySelectorAll('.hotspot').forEach(el => el.classList.remove('active'));
+    const hs = document.getElementById(`hs-${id}`);
+    if (hs) hs.classList.add('active');
+
+    renderJudogiChips();
+    speakJapanese(found.speak, 0.9);
+  }
+
+  function speakCurrentJudogi(rate) {
+    speakJapanese(currentJudogiPart.speak, rate);
+  }
+
+  const JUDOGI_QUIZ_BANK = [
+    { q: 'Como se chama o casaco reforçado da parte superior do uniforme de Judô?', opts: ['Uwagi (ou Wagi)', 'Shitabaki', 'Zori'], ans: 0 },
+    { q: 'Qual é o nome da gola reforçada usada para fazer pegadas no casaco?', opts: ['Sode-guchi', 'Eri', 'Hizaate'], ans: 1 },
+    { q: 'Como se chama o reforço duplo na região dos joelhos da calça (Shitabaki)?', opts: ['Zekken', 'Yoko', 'Hizaate'], ans: 2 },
+    { q: 'Qual é o nome da faixa que fecha o casaco e mostra a graduação?', opts: ['Obi', 'Sode', 'Shinita'], ans: 0 },
+    { q: 'Como se chama o chinelo usado fora do tatame para manter os pés limpos?', opts: ['Zekken', 'Zori', 'Suso-guchi'], ans: 1 },
+    { q: 'Qual é o nome da identificação costurada nas costas do casaco em competições?', opts: ['Zekken', 'Eri', 'Shita'], ans: 0 },
+    { q: 'Como se chamam as aberturas laterais da barra do casaco que dão mais mobilidade?', opts: ['Yoko', 'Obi', 'Sode'], ans: 0 }
+  ];
+
+  function switchJudogiMode(mode) {
+    document.getElementById('btn-judogi-explore').classList.toggle('active', mode === 'explore');
+    document.getElementById('btn-judogi-quiz').classList.toggle('active', mode === 'quiz');
+    document.getElementById('judogi-explore-view').classList.toggle('hidden', mode !== 'explore');
+    document.getElementById('judogi-quiz-view').classList.toggle('hidden', mode !== 'quiz');
+    if (mode === 'quiz') {
+      jqIndex = 0;
+      jqScore = 0;
+      renderJudogiQuestion();
+    }
+  }
+
+  function renderJudogiQuestion() {
+    const item = JUDOGI_QUIZ_BANK[jqIndex % JUDOGI_QUIZ_BANK.length];
+    document.getElementById('jq-score').textContent = `⭐ Acertos: ${jqScore}`;
+    document.getElementById('jq-question').textContent = item.q;
+    document.getElementById('jq-feedback').textContent = '';
+    document.getElementById('jq-next-btn').classList.add('hidden');
+    const letters = ['A', 'B', 'C'];
+    document.getElementById('jq-options').innerHTML = item.opts.map((o, idx) => `
+      <button type="button" class="opt-btn" onclick="answerJudogiQuiz(${idx})">
+        <span class="opt-letter">${letters[idx]}</span>
+        <span>${o}</span>
+      </button>
+    `).join('');
+  }
+
+  function answerJudogiQuiz(idx) {
+    const item = JUDOGI_QUIZ_BANK[jqIndex % JUDOGI_QUIZ_BANK.length];
+    const btns = document.querySelectorAll('#jq-options .opt-btn');
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add('correct');
+      else if (i === idx) b.classList.add('wrong');
+    });
+    if (idx === item.ans) {
+      jqScore++;
+      document.getElementById('jq-score').textContent = `⭐ Acertos: ${jqScore}`;
+      document.getElementById('jq-feedback').textContent = '🎉 Isso mesmo! Excelente memória de judoca!';
+      sfxCorrect();
+      speakJapanese(item.opts[item.ans].split(' ')[0], 0.9);
+    } else {
+      document.getElementById('jq-feedback').textContent = `🥋 A resposta certa é: ${item.opts[item.ans]}`;
+      sfxWrong();
+    }
+    document.getElementById('jq-next-btn').classList.remove('hidden');
+  }
+
+  function nextJudogiQuestion() {
+    jqIndex++;
+    renderJudogiQuestion();
+  }
+
+  // === CERIMONIAL & ETIQUETA LOGIC ===
+  function setCeremonyTab(tab) {
+    ['pill-mod1', 'pill-mod2', 'pill-mod3', 'pill-fila', 'pill-fala'].forEach(id => {
+      document.getElementById(id).classList.remove('active');
+    });
+    document.getElementById(`pill-${tab}`).classList.add('active');
+
+    const cardsEl = document.getElementById('ceremony-cards-container');
+    const filaEl = document.getElementById('game-monte-fila');
+    const falaEl = document.getElementById('game-oque-digo');
+
+    cardsEl.classList.add('hidden');
+    filaEl.classList.add('hidden');
+    falaEl.classList.add('hidden');
+
+    if (tab === 'mod1' || tab === 'mod2' || tab === 'mod3') {
+      cardsEl.classList.remove('hidden');
+      const data = tab === 'mod1' ? CEREMONY_MOD1 : tab === 'mod2' ? CEREMONY_MOD2 : CEREMONY_MOD3;
+      cardsEl.innerHTML = data.map(c => `
+        <div class="ceremony-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="ceremony-step">${c.step}</span>
+              <span style="font-size:0.75rem; font-weight:800; color:var(--muted);">${c.tip}</span>
+            </div>
+            <h3 class="font-display" style="font-size:1.2rem; color:var(--navy);">${c.cmd}</h3>
+            <div style="font-size:0.8rem; font-weight:800; color:var(--blue-belt); margin-bottom:6px;">Pronúncia: ${c.pron}</div>
+            <div style="font-size:0.88rem; font-weight:900; color:#065f46; margin-bottom:4px;">${c.mean}</div>
+            <p style="font-size:0.85rem; font-weight:700; color:#334155; line-height:1.35;">${c.action}</p>
+          </div>
+          <div class="audio-btn-group">
+            <button type="button" class="btn-speak" onclick="speakJapanese('${c.speak}', 0.95)">🔊 Ouvir Sensei</button>
+            <button type="button" class="btn-speak slow" onclick="speakJapanese('${c.speak}', 0.62)">🐢 Pausado</button>
+          </div>
+        </div>
+      `).join('');
+    } else if (tab === 'fila') {
+      filaEl.classList.remove('hidden');
+      initFilaGame();
+    } else if (tab === 'fala') {
+      falaEl.classList.remove('hidden');
+      falaIdx = 0;
+      renderFalaScenario();
+    }
+  }
+
+  function initFilaGame() {
+    filaProgress = [];
+    document.getElementById('fila-status').textContent = 'Toque no 1º comando da fila para começar!';
+    const slotsEl = document.getElementById('fila-slots');
+    slotsEl.innerHTML = FILA_TARGET.map((_, i) => `
+      <div class="fila-slot" id="fslot-${i}">${i + 1}º Passo</div>
+    `).join('');
+
+    const shuffled = [...FILA_TARGET].sort(() => Math.random() - 0.5);
+    document.getElementById('fila-pool').innerHTML = shuffled.map(cmd => `
+      <button type="button" class="btn-secondary" style="flex:0; min-width:130px; padding:10px 14px;" onclick="pickFilaCmd(this, '${cmd}')">
+        ${cmd}
+      </button>
+    `).join('');
+  }
+
+  function pickFilaCmd(btn, cmd) {
+    const expected = FILA_TARGET[filaProgress.length];
+    if (cmd === expected) {
+      const idx = filaProgress.length;
+      filaProgress.push(cmd);
+      const slot = document.getElementById(`fslot-${idx}`);
+      slot.classList.add('filled');
+      slot.textContent = `✅ ${idx + 1}º: ${cmd}`;
+      btn.disabled = true;
+      btn.style.opacity = '0.35';
+      sfxCorrect();
+      speakJapanese(cmd.replace('!', ''), 0.95);
+
+      if (filaProgress.length === FILA_TARGET.length) {
+        document.getElementById('fila-status').textContent = '🎉 Parabéns! Você organizou toda a fila com perfeição e entrou no tatame!';
+        sfxWin();
+        launchConfetti();
+      } else {
+        document.getElementById('fila-status').textContent = `Muito bem! Agora escolha o ${filaProgress.length + 1}º passo!`;
+      }
+    } else {
+      document.getElementById('fila-status').textContent = `🥋 Ops! Antes de "${cmd}", lembre qual é o ${filaProgress.length + 1}º passo da fila!`;
+      sfxWrong();
+    }
+  }
+
+  function renderFalaScenario() {
+    const sc = FALA_SCENARIOS[falaIdx % FALA_SCENARIOS.length];
+    document.getElementById('fala-scene-art').innerHTML = sc.art;
+    document.getElementById('fala-prompt').textContent = sc.prompt;
+    document.getElementById('fala-feedback').textContent = '';
+    document.getElementById('fala-next-btn').classList.add('hidden');
+
+    const opts = Math.random() > 0.5 ? [sc.correct, sc.wrong] : [sc.wrong, sc.correct];
+    document.getElementById('fala-options').innerHTML = opts.map(opt => `
+      <button type="button" class="btn-secondary" style="max-width:340px;" onclick="checkFalaOption(this, '${opt === sc.correct ? 'ok' : 'no'}', '${sc.correct}')">
+        💬 ${opt}
+      </button>
+    `).join('');
+  }
+
+  function checkFalaOption(btn, status, correctText) {
+    document.querySelectorAll('#fala-options button').forEach(b => b.disabled = true);
+    if (status === 'ok') {
+      btn.style.background = '#dcfce7';
+      btn.style.borderColor = 'var(--green)';
+      document.getElementById('fala-feedback').textContent = '🎉 Perfeito! Respeito e educação sempre no tatame!';
+      sfxCorrect();
+      speakJapanese(correctText.split('!')[0], 0.95);
+    } else {
+      btn.style.background = '#fee2e2';
+      btn.style.borderColor = 'var(--red)';
+      document.getElementById('fala-feedback').textContent = `🥋 Quase! Nesse momento dizemos: ${correctText}`;
+      sfxWrong();
+    }
+    document.getElementById('fala-next-btn').classList.remove('hidden');
+  }
+
+  function nextFalaScenario() {
+    falaIdx++;
+    renderFalaScenario();
+  }
+
+  // === CONTAGEM EM JAPONÊS & UCHIKOMI ===
+  function setCountMode(mode) {
+    countMode = mode;
+    document.getElementById('mode-corrida').classList.toggle('active', mode === 'corrida');
+    document.getElementById('mode-osaekomi').classList.toggle('active', mode === 'osaekomi');
+    document.getElementById('count-mode-note').textContent = mode === 'corrida'
+      ? 'Modo Aquecimento / Uchikomi: usa Shi (4) e Shichi (7)'
+      : 'Modo Imobilização (Osaekomi): usa Yon (4) e Nana (7) para não confundir!';
+    renderNumbersGrid();
+  }
+
+  function renderNumbersGrid() {
+    const grid = document.getElementById('numbers-grid');
+    grid.innerHTML = JP_NUMBERS.map(item => {
+      const word = countMode === 'corrida' ? item.corrida : item.osaekomi;
+      const isHighlight = uchikomiCount === item.n;
+      return `
+        <div class="num-card ${isHighlight ? 'highlight' : ''}" onclick="speakNumber(${item.n})">
+          <div style="font-size:0.75rem; font-weight:900; color:var(--muted);">${item.n} • ${item.kanji}</div>
+          <div style="font-family:'Fredoka',sans-serif; font-size:1.25rem; color:var(--navy);">${word}</div>
+          <div style="font-size:0.72rem; font-weight:800; color:var(--blue-belt);">${item.pron}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function speakNumber(n) {
+    const item = JP_NUMBERS.find(x => x.n === n);
+    if (!item) return;
+    const word = countMode === 'corrida' ? item.corrida : item.osaekomi;
+    speakJapanese(word, 0.95);
+    playTone(380 + n * 35, 'triangle', 0.14);
+  }
+
+  function triggerUchikomi() {
+    if (uchikomiCount >= 10) uchikomiCount = 0;
+    uchikomiCount++;
+    const item = JP_NUMBERS[uchikomiCount - 1];
+    const word = countMode === 'corrida' ? item.corrida : item.osaekomi;
+
+    document.getElementById('uchikomi-num').textContent = `${uchikomiCount} / 10`;
+    document.getElementById('uchikomi-word').textContent = `${word.toUpperCase()}! (${item.pron})`;
+
+    // Animação do Tori entrando no golpe
+    const tori = document.getElementById('tori-fig');
+    tori.setAttribute('transform', 'translate(102, 24) rotate(-8 24 40)');
+    setTimeout(() => tori.setAttribute('transform', 'translate(65, 28)'), 260);
+
+    speakJapanese(word, 1.0);
+    renderNumbersGrid();
+
+    if (uchikomiCount === 10) {
+      document.getElementById('uchikomi-word').textContent = '🎉 JŪ! 10 Entradas Perfeitas! Ippon!';
+      sfxWin();
+      launchConfetti();
+    } else {
+      playTone(400 + uchikomiCount * 35, 'triangle', 0.14);
+    }
+  }
+
+  function resetUchikomi() {
+    uchikomiCount = 0;
+    document.getElementById('uchikomi-num').textContent = '0 / 10';
+    document.getElementById('uchikomi-word').textContent = 'Pronto? Hajime!';
+    renderNumbersGrid();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && !document.getElementById('screen-contagem').classList.contains('hidden')) {
+      e.preventDefault();
+      triggerUchikomi();
+    }
+  });
+
+  // === GOOGLE SHEETS + RANKING ===
   function saveLocalScore(entry) {
     try {
       const list = JSON.parse(localStorage.getItem('judo_maya_scores') || '[]');
@@ -1588,10 +2489,11 @@
   }
 
   async function showRanking() {
-    const active = ['screen-start', 'screen-quiz', 'screen-result'].find(id => !document.getElementById(id).classList.contains('hidden'));
+    const active = ['screen-start', 'screen-quiz', 'screen-result', 'screen-judogi', 'screen-cerimonial', 'screen-contagem'].find(id => !document.getElementById(id).classList.contains('hidden'));
     if (active) previousScreen = active;
 
-    switchScreen('screen-ranking');
+    hideAllScreens();
+    document.getElementById('screen-ranking').classList.remove('hidden');
     const container = document.getElementById('ranking-list');
     const subtitle = document.getElementById('ranking-subtitle');
     subtitle.textContent = '⏳ Buscando pontuações na planilha da Judô Maya...';
@@ -1617,7 +2519,7 @@
 
     container.innerHTML = list.map((item, idx) => {
       const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}º`;
-      const beltObj = BELTS.find(b => b.id === item.beltId) || BELTS.find(b => b.name === item.beltName) || BELTS[0];
+      const beltObj = BELTS.find(b => b.id === item.beltId) || BELTS.find(b => b.name.toLowerCase() === (item.beltName || '').toLowerCase()) || BELTS[0];
       return `
         <div class="rank-row">
           <div class="rank-left">
@@ -1635,7 +2537,8 @@
   }
 
   function backFromRanking() {
-    switchScreen(previousScreen);
+    hideAllScreens();
+    document.getElementById(previousScreen).classList.remove('hidden');
   }
 
   // === CONFETTI ===
